@@ -62,6 +62,36 @@ form.ffa{display:block;max-width:720px;margin:auto;padding:28px 20px;border-colo
 .chip{display:flex;justify-content:space-between;gap:8px;margin-top:6px;padding:6px 10px;border-radius:10px;background:#ffffff0d;overflow-wrap:anywhere}
 .chip a{color:#ff9aa8}
 .chip button{padding:0 9px}
+.menu{margin-top:3vh}
+.menu a{align-content:center;gap:6px;padding:12px}
+.menu a i{font-style:normal;font-size:1.9rem}
+.menu a small{font-size:.75rem;font-weight:400;opacity:.65}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #ff6478;outline-offset:2px}
+input:focus,select:focus{border-color:#ff6478}
+button{transition:background .2s,border-color .2s,transform .1s}
+button:hover{border-color:#ff6478}
+button:active{transform:scale(.97)}
+select option{background:#1a060a}
+form.lead{display:block;max-width:760px;margin:auto}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.part{border:1px solid #ffffff1c;border-radius:14px;padding:14px;margin-bottom:14px;background:#0003}
+.part h3{margin:0 0 10px;font-size:1rem;color:#ff8d9a;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.part ul{margin:0;padding-inline-start:18px;opacity:.75;direction:ltr;text-align:left}
+.plus{width:100%;border-style:dashed;margin-bottom:14px}
+.bar{height:8px;border-radius:8px;background:#ffffff14;overflow:hidden;margin:5px 0}
+.bar span{display:block;height:100%;background:currentColor}
+.person{border-top:1px solid #ffffff1c;padding:10px 0}
+.person .head b{overflow-wrap:anywhere}
+.tag{padding:1px 9px;border-radius:20px;border:1px solid currentColor;font-size:.72rem}
+.seg{display:flex;gap:8px}.seg label{flex:1;position:relative;display:block}
+.seg input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.seg span{display:block;text-align:center;padding:9px;border-radius:10px;border:1px solid #ffffff30;background:#0006;pointer-events:none}
+.seg input:checked+span{background:#a3132c;border-color:#ff6478}
+.seg input:focus-visible+span{outline:2px solid #fff}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,150%);opacity:0;background:#a3132c;border:1px solid #ff6478;border-radius:12px;padding:10px 20px;transition:.25s;pointer-events:none;z-index:9}
+#toast.show{transform:translate(-50%,0);opacity:1}
+@media(max-width:520px){.menu{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -69,6 +99,7 @@ form.ffa{display:block;max-width:720px;margin:auto;padding:28px 20px;border-colo
 <div class="lang" dir="ltr"><button data-lang="en">English</button><button data-lang="fa">فارسی</button></div>
 <h1 class="glass">Shadow Company Management</h1>
 <div id="app"></div>
+<div id="toast" role="status"></div>
 </main>
 <script>
 let pages,titles;
@@ -76,7 +107,7 @@ const app=document.getElementById('app');
 let lang='en';try{lang=localStorage.getItem('shadow-lang')||'en'}catch(e){}
 const L=(f,e)=>lang==='fa'?f:e;
 const today=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
-let data={act:[],fw:[],kick:[],points:[],ffa:[],truck:[],reports:{}};
+let data={act:[],fw:[],kick:[],points:[],ffa:[],truck:[],leader:[],leave:[],reports:{}};
 try{data=Object.assign(data,JSON.parse(localStorage.getItem('shadow')||'{}'))}catch(e){}
 data.act.forEach(e=>e.date||=today());
 let day=today();
@@ -84,10 +115,10 @@ const save=()=>{try{localStorage.setItem('shadow',JSON.stringify(data))}catch(e)
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const color=m=>m>=330?'green':m>=180?'yellow':'red';
 const fa=d=>new Date(d+'T12:00:00').toLocaleDateString(L('fa-IR','en-GB'),{weekday:'long',year:'numeric',month:'long',day:'numeric'});
-const listOf={activity:'act',fw:'fw',kick:'kick',points:'points',ffa:'ffa',truck:'truck'};
+const listOf={activity:'act',fw:'fw',kick:'kick',points:'points',ffa:'ffa',truck:'truck',leader:'leader',leave:'leave'};
 function words(){
-  titles={act:L('اکتیویتی','Activity'),fw:L('فکشن وارن','Faction Warn'),kick:L('کیک','Kick'),truck:L('کامیون','Truck'),points:L('ممبر پوینت','Member Point'),ffa:L('برترین‌های اف‌اف‌ای','FFA Top Players')};
-  pages={activity:titles.act,fw:titles.fw,kick:titles.kick,truck:titles.truck,ffa:L('اف‌اف‌ای','FFA'),points:titles.points,report:L('گزارش روزانه','Daily Report')};
+  titles={act:L('اکتیویتی','Activity'),fw:L('فکشن وارن','Faction Warn'),kick:L('کیک','Kick'),truck:L('کامیون','Truck'),points:L('ممبر پوینت','Member Point'),ffa:L('برترین‌های اف‌اف‌ای','FFA Top Players'),leader:L('فرم لیدر','Leader Form'),leave:L('مرخصی','Leave')};
+  pages={activity:titles.act,fw:titles.fw,kick:titles.kick,truck:titles.truck,ffa:L('اف‌اف‌ای','FFA'),points:titles.points,leader:titles.leader,leave:titles.leave,report:L('گزارش روزانه','Daily Report')};
   document.documentElement.lang=lang;document.documentElement.dir=L('rtl','ltr');
   document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
 }
@@ -95,7 +126,9 @@ const sorted=l=>[...l].sort((a,b)=>(b.rank||0)-(a.rank||0));
 const ofDay=k=>sorted(data[k].filter(e=>e.date===day));
 const text={
   truck:e=>`${e.faction} | ${L('کامیون','Trucks')}: ${e.count}\n${L('پوتر','Poter')}: ${e.poter.join(', ')}\n${L('حاضرین','Participants')}: ${e.people.join(', ')}\n${L('مدارک','Document')}: ${e.doc.join(' ')}`,
-  act:e=>`R${e.rank} | ${e.name} | ${e.min} ${L('دقیقه','min')}`,
+  act:e=>`R${e.rank} | ${e.name} | ${e.min} ${L('دقیقه','min')}${e.min<180?' | '+leaveLabel(e):''}`,
+  leader:e=>leaderText(e),
+  leave:e=>`${e.name} | ${L('رفرال','Referral')}: ${e.ref} | ${L('شروع','Start')}: ${jText(e)} | ${amountText(e)}`,
   fw:e=>`R${e.rank} | ${e.name} | ${L('رفرال','Referral')}: ${e.ref} | ${L('دلیل','Reason')}: ${e.reason} | FW: ${e.total}`,
   kick:e=>`R${e.rank} | ${e.name} | ${L('رفرال','Referral')}: ${e.ref} | FW: ${e.fw} | FP: ${e.fp} | ${L('دلیل','Reason')}: ${e.reason}`,
   points:e=>`R${e.rank} | ${e.name} | ${L('رفرال','Referral')}: ${e.ref} | ${L('دلیل','Reason')}: ${e.reason}`,
@@ -110,7 +143,9 @@ const adder=(k,label)=>`<div class="sec"><label>${label}<span class="add"><input
 const truckForm=()=>`<fieldset><legend>${L('فکشن','Faction')}</legend>${chips('faction',['Shadow Company','Department','Terrorist'],draft.faction)}</fieldset><fieldset><legend>${L('تعداد کامیون پوت‌شده','Trucks poted')}</legend><div id="counts">${counts()}</div></fieldset>`+adder('poter',L('پوتر','Poter'))+adder('people',L('افراد حاضر در رویداد','Event participants'))+adder('doc',L('مدارک (لینک اسکرین‌شات)','Document (screenshot link)'));
 function row(k,e,del,small){
   const x=del?`<button class="x" data-del="${e.id}" aria-label="${L('حذف','Remove')}">×</button>`:'';
-  if(k==='act')return `<div class="row ${color(e.min)} ${small?'small':''}"><b>R${e.rank}</b><span>${esc(e.name)}</span><span class="t">${e.min} ${L('دقیقه','min')}</span>${x}</div>`;
+  if(k==='act')return `<div class="row ${color(e.min)} ${small?'small':''}"><b>R${e.rank}</b><span>${esc(e.name)}</span><span class="t">${e.min} ${L('دقیقه','min')}</span>${e.min<180?`<span class="tag">${leaveLabel(e)}</span>`:''}${x}</div>`;
+  if(k==='leader')return `<div class="row"><b>${esc(e.name)}</b><span>${esc(e.faction)}</span><span>Date: ${esc(e.date2)}</span><span>SubLeaders: ${e.subs.filter(s=>s.name).length}</span><button data-one="${e.id}">${L('کپی فرم','Copy form')}</button>${x}</div>`;
+  if(k==='leave')return `<div class="row"><b dir="auto">${esc(e.name)}</b><span>${L('رفرال','Referral')}: ${esc(e.ref)}</span><span>${L('شروع','Start')}: ${jText(e)}</span><span class="tag ${e.type==='hour'?'yellow':'green'}">${amountText(e)}</span>${x}</div>`;
   if(k==='truck')return `<div class="row"><b>${e.faction}</b><span>${L('کامیون','Trucks')}: ${e.count}</span><span>${L('پوتر','Poter')}: ${esc(e.poter.join(', '))}</span><span>${L('حاضرین','Participants')}: ${esc(e.people.join(', '))}</span>${e.doc.map(link).join(' ')}${x}</div>`;
   if(k==='ffa')return `<div class="row"><b>Top ${e.top}</b><span>${esc(e.name)}</span><span>${e.kills} Kill</span></div>`;
   const extra=k==='fw'?`<span class="red">FW: ${e.total}</span>`:k==='kick'?`<span>FW: ${e.fw}</span><span>FP: ${e.fp}</span>`:'';
@@ -119,9 +154,11 @@ function row(k,e,del,small){
 const box=(title,id,body,clear)=>`<section class="glass box"><div class="head"><h3>${title}</h3><div class="acts"><button data-copy="${id}">${L('کپی همه','Copy all')}</button>${clear?`<button data-clear>${L('پاکسازی','Clear')}</button>`:''}</div></div>${body||`<p class="empty">${L('برای این روز موردی ثبت نشده.','Nothing recorded for this day.')}</p>`}</section>`;
 const sendBtn=()=>`<button class="main send" data-send>${L('ثبت گزارش روزانه','Submit daily report')}</button><p class="note" id="msg" role="status"></p>`;
 function lists(page){
-  const el=document.getElementById('lists'),k=listOf[page],list=ofDay(k);
+  const el=document.getElementById('lists'),k=listOf[page],list=k==='leave'?monthList():ofDay(k);
   const rows=(l,del,small)=>l.map(e=>row(k,e,del,small)).join('');
-  if(page==='activity'){
+  if(page==='leave'){
+    el.innerHTML=`<div class="cols"><div>${box(L('لیست مرخصی ','Leave list ')+months()[jm-1]+' '+jy,'leave',rows(list,true),true)}</div><div>${balanceBox()}</div></div>`+sendBtn();
+  }else if(page==='activity'){
     el.innerHTML=`<div class="cols"><div>${box(L('لیست اکتیویتی','Activity list'),'act',rows(list,true),true)}</div><div>${box(`<span class="green">${L('اکتیویتی بالا','High Activity')}</span>`,'high',rows(list.filter(e=>e.min>=330)))}${box(`<span class="red">${L('اکتیویتی پایین','Low Activity')}</span>`,'low',rows(list.filter(e=>e.min<180),false,true))}</div></div>`+sendBtn();
   }else el.innerHTML=box(L('لیست '+titles[k],titles[k]+' list'),k,rows(list,true),true)+sendBtn();
 }
@@ -139,29 +176,145 @@ function ffaForm(){
   const old=data.ffa.filter(e=>e.date===day);
   return `<form class="glass ffa"><h2 dir="auto">${L('Shadow Company برترین‌های اف‌اف‌ای','Shadow Company FFA Top Players')}</h2>${[1,2,3].map(n=>{const e=old.find(o=>o.top===n)||{};return `<div class="top"><b dir="ltr">Top ${n}</b>${field(L('اسم','Name'),'n'+n,`value="${esc(e.name||'')}"`)}${field(L('تعداد کیل','Kills'),'k'+n,`type="number" min="0" value="${e.kills??''}"`)}</div>`}).join('')}<button class="main send">${L('ثبت گزارش روزانه','Submit daily report')}</button><p class="note" id="msg" role="status"></p></form>`;
 }
+/* ---------- Jalali calendar ---------- */
+const persian=new Intl.DateTimeFormat('en-US-u-ca-persian',{year:'numeric',month:'numeric',day:'numeric',timeZone:'UTC'});
+function toJ(ms){const p={};persian.formatToParts(ms).forEach(x=>p[x.type]=parseInt(x.value,10));return [p.year,p.month,p.day]}
+function toMs(y,m,d){
+  const guess=Date.UTC(y+621,2,21,12)+((m<=6?(m-1)*31:186+(m-7)*30)+d-1)*864e5;
+  for(const o of [0,-1,1,-2,2]){const t=guess+o*864e5,[a,b,c]=toJ(t);if(a===y&&b===m&&c===d)return t}
+  return null;
+}
+const monthLength=(y,m)=>m<=6?31:m<=11?30:toMs(y,12,30)===null?29:30;
+const msOf=iso=>Date.parse(iso+'T12:00:00Z');
+const pad=n=>String(n).padStart(2,'0');
+const months=()=>L(['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'],['Farvardin','Ordibehesht','Khordad','Tir','Mordad','Shahrivar','Mehr','Aban','Azar','Dey','Bahman','Esfand']);
+let [jy,jm]=toJ(msOf(today()));
+/* ---------- Leave ---------- */
+const norm=n=>String(n).trim().replace(/\s+/g,' ').toLowerCase();
+const jText=e=>`${e.jy}/${pad(e.jm)}/${pad(e.jd)}`;
+const amountText=e=>e.type==='hour'?L(`ساعتی: ${e.amount} ساعت`,`Hourly: ${e.amount} h`):L(`روزانه: ${e.amount} روز`,`Daily: ${e.amount} day(s)`);
+function leaveState(e){
+  const n=norm(e.name),t=msOf(e.date);let hourly=false;
+  for(const v of data.leave){
+    if(norm(v.name)!==n)continue;
+    const s=toMs(v.jy,v.jm,v.jd),diff=Math.round((t-s)/864e5);
+    if(v.type==='day'&&diff>=0&&diff<v.amount)return 'day';
+    if(v.type==='hour'&&diff===0)hourly=true;
+  }
+  return hourly?'hour':'none';
+}
+function leaveLabel(e){
+  const s=e.leave||leaveState(e);
+  return s==='day'?L('مرخصی دارد','On leave'):s==='hour'?L('مرخصی ساعتی دارد','Hourly leave'):L('مرخصی ندارد','No leave');
+}
+const monthList=()=>data.leave.filter(e=>e.jy===jy&&e.jm===jm).sort((a,b)=>a.jd-b.jd);
+function balances(){
+  const m=new Map();
+  for(const e of monthList()){
+    const k=norm(e.name),p=m.get(k)||{name:e.name,days:0,hours:0};
+    p[e.type==='hour'?'hours':'days']+=e.amount;m.set(k,p);
+  }
+  return [...m.values()].map(p=>({name:p.name,total:p.days+Math.floor(p.hours/3),hours:p.hours%3})).sort((a,b)=>b.total-a.total);
+}
+const balanceText=p=>`${p.name} | ${L('روزانه','Daily')}: ${p.total} ${L('از','of')} 7 | ${L('ساعتی','Hourly')}: ${p.hours} ${L('از','of')} 3`;
+function balanceBox(){
+  const rows=balances().map(p=>{
+    const c=p.total>=7?'red':p.total>=5?'yellow':'green';
+    return `<div class="person"><div class="head"><b dir="auto">${esc(p.name)}</b><span class="${c}">${p.total} ${L('از','of')} 7${p.total>7?' ('+L('بیشتر از سقف','over limit')+')':''}</span></div><div class="bar ${c}"><span style="width:${Math.min(100,p.total/7*100)}%"></span></div><span class="small">${L('ساعتی','Hourly')}: ${p.hours} ${L('از','of')} 3</span></div>`;
+  }).join('');
+  return box(L('مانده مرخصی این ماه','Leave used this month'),'balance',rows);
+}
+const names=()=>`<datalist id="names">${[...new Set([...data.leave,...data.act].map(e=>e.name))].map(n=>`<option value="${esc(n)}">`).join('')}</datalist>`;
+let leaveType='day';
+const options=(n,sel,label=v=>v)=>Array.from({length:n},(_,i)=>`<option value="${i+1}" ${i+1===sel?'selected':''}>${label(i+1)}</option>`).join('');
+function leaveForm(){
+  const [ty,tm,td]=toJ(msOf(today()));
+  const years=[...new Set([ty-1,ty,ty+1,jy,...data.leave.map(e=>e.jy)])].sort();
+  return `<div class="glass box day"><label>${L('ماه','Month')}<select id="jm">${options(12,jm,v=>months()[v-1])}</select></label><label>${L('سال','Year')}<select id="jy">${years.map(y=>`<option ${y===jy?'selected':''}>${y}</option>`).join('')}</select></label></div>
+  <form class="glass">${field(L('اسم','Name'),'name','list="names" autocomplete="off"')}${field(L('رفرال','Referral'),'ref')}
+  <label>${L('روز شروع مرخصی','Start day')}<select name="jd">${options(monthLength(jy,jm),jy===ty&&jm===tm?td:1,v=>v+' '+months()[jm-1])}</select></label>
+  <fieldset><legend>${L('نوع مرخصی','Leave type')}</legend><div class="seg">${[['day',L('روزانه','Daily')],['hour',L('ساعتی','Hourly')]].map(([v,t])=>`<label><input type="radio" name="type" value="${v}" ${v===leaveType?'checked':''}><span>${t}</span></label>`).join('')}</div></fieldset>
+  <label><span id="amountLabel"></span><select name="amount"></select></label><button class="main">${L('ثبت مرخصی','Add leave')}</button></form>${names()}<div id="lists" style="margin-top:16px"></div>`;
+}
+function fillAmount(form){
+  const h=leaveType==='hour';
+  document.getElementById('amountLabel').textContent=h?L('چند ساعت','Hours'):L('چند روز','Days');
+  form.elements.amount.innerHTML=options(h?3:7,1);
+}
+/* ---------- Leader form ---------- */
+const blankSub=()=>({name:'',ref:'',fduty:'',fw:0});
+const jToday=iso=>{const [y,m,d]=toJ(msOf(iso));return `${y}/${pad(m)}/${pad(d)}`};
+const blankLeader=()=>({name:'',faction:'Shadow Company',referral:'',slot:'',fduty:'',date2:jToday(day),subs:Array.from({length:5},blankSub)});
+let lead=data.leaderDraft||blankLeader();
+const LINE='───────────────────';
+function leaderText(e){
+  return ['#Activity','',`Name : ${e.name}`,`Faction : ${e.faction}`,`Referral : ${e.referral}`,`Slot : ${e.slot}`,`FDuty : ${e.fduty}`,`Date : ${e.date2}`,'',LINE,'','Report:','','Nezarat Bar TS','Nezarat Bar Subleaders','Check Gov','Check Telegram','Check Activity','',LINE,'','SubLeaders:','',
+    e.subs.map(s=>`Name : ${s.name}\nRef : ${s.ref}\nFDuty : ${s.fduty}\nFW : ${s.fw}/5`).join('\n\n')].join('\n');
+}
+const inp=(label,key,val,i)=>`<label>${label}<input ${i===undefined?`data-f="${key}"`:`data-s="${i}" data-k="${key}"`} value="${esc(val)}" dir="auto" autocomplete="off"></label>`;
+function leaderForm(){
+  const subs=lead.subs.map((s,i)=>`<div class="part"><h3><span>${L('ساب لیدر','SubLeader')} ${i+1}</span>${i>=5?`<button type="button" data-rmsub="${i}" aria-label="${L('حذف','Remove')}">×</button>`:''}</h3><div class="fields">${inp('Name','name',s.name,i)}${inp('Ref','ref',s.ref,i)}${inp('FDuty','fduty',s.fduty,i)}<label>FW<select data-s="${i}" data-k="fw">${[0,1,2,3,4,5].map(n=>`<option value="${n}" ${n==s.fw?'selected':''}>${n}/5</option>`).join('')}</select></label></div></div>`).join('');
+  return `<form class="glass lead"><div class="part" dir="ltr"><h3>#Activity</h3><div class="fields">${inp('Name','name',lead.name)}${inp('Faction','faction',lead.faction)}${inp('Referral','referral',lead.referral)}${inp('Slot','slot',lead.slot)}${inp('FDuty','fduty',lead.fduty)}${inp('Date','date2',lead.date2)}</div></div>
+  <div class="part" dir="ltr"><h3>Report</h3><ul><li>Nezarat Bar TS</li><li>Nezarat Bar Subleaders</li><li>Check Gov</li><li>Check Telegram</li><li>Check Activity</li></ul></div>
+  ${subs}<button type="button" class="plus" data-addsub>+ ${L('افزودن ساب لیدر','Add subleader')}</button>
+  <div class="acts" style="flex-wrap:wrap"><button class="main">${L('ثبت فرم','Save form')}</button><button type="button" data-copyform>${L('کپی فرم','Copy form')}</button><button type="button" data-reset>${L('خالی کردن فرم','Reset form')}</button></div></form><div id="lists" style="margin-top:16px"></div>`;
+}
+const keepDraft=()=>{data.leaderDraft=lead;save()};
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),1800)}
 function send(k){
   const list=ofDay(k),msg=document.getElementById('msg');
   if(!list.length){msg.textContent=L('برای این روز چیزی ثبت نشده.','Nothing recorded for this day.');return}
-  (data.reports[day]||={})[k]=list.map(e=>({...e}));
+  (data.reports[day]||={})[k]=list.map(e=>k==='act'?{...e,leave:leaveState(e)}:{...e});
   save();msg.textContent=L(`${list.length} مورد در گزارش ${fa(day)} ثبت شد.`,`${list.length} saved to the report for ${fa(day)}.`);
 }
 function render(){
   const page=location.hash.slice(1);
   if(!pages[page]){
-    app.innerHTML='<nav class="menu">'+Object.entries(pages).map(([k,v])=>`<a class="glass" href="#${k}">${v}</a>`).join('')+'</nav>';
+    const icon={activity:'⏱️',fw:'⚠️',kick:'🚫',truck:'🚚',ffa:'🏆',points:'⭐',leader:'👑',leave:'🌴',report:'📋'};
+    app.innerHTML='<nav class="menu">'+Object.entries(pages).map(([k,v])=>{const n=k==='report'?Object.keys(data.reports).length:k==='leave'?monthList().length:ofDay(listOf[k]).length;return `<a class="glass" href="#${k}"><i aria-hidden="true">${icon[k]}</i>${v}<small>${n?n+' '+L('مورد','items'):'—'}</small></a>`}).join('')+'</nav>';
     return;
   }
   const top=`<a class="glass back" href="#home">${L('بازگشت','Back')}</a><h2>${pages[page]}</h2>`;
   if(page==='report'){app.innerHTML=top+reportPage();return}
   if(!listOf[page]){app.innerHTML=top+'<p class="glass box" style="text-align:center">این بخش به‌زودی اضافه می‌شود.</p>';return}
+  if(page==='leave'){
+    app.innerHTML=top+dayPick()+leaveForm();
+    document.getElementById('day').onchange=ev=>{day=ev.target.value||today();render()};
+    document.getElementById('jm').onchange=ev=>{jm=Number(ev.target.value);render()};
+    document.getElementById('jy').onchange=ev=>{jy=Number(ev.target.value);render()};
+    const f=app.querySelector('form');fillAmount(f);
+    f.addEventListener('change',ev=>{if(ev.target.name==='type'){leaveType=ev.target.value;fillAmount(f)}});
+    f.onsubmit=ev=>{
+      ev.preventDefault();
+      const e=Object.fromEntries(new FormData(f));
+      e.name=e.name.trim();if(!e.name)return;
+      Object.assign(e,{id:Date.now(),date:day,jy,jm,jd:Number(e.jd),amount:Number(e.amount)});
+      data.leave.push(e);save();
+      f.elements.name.value='';f.elements.ref.value='';lists(page);toast(L('مرخصی ثبت شد','Leave added'));
+    };
+    lists(page);return;
+  }
+  if(page==='leader'){
+    app.innerHTML=top+dayPick()+leaderForm();
+    document.getElementById('day').onchange=ev=>{day=ev.target.value||today();lead.date2=jToday(day);keepDraft();render()};
+    const f=app.querySelector('form');
+    f.addEventListener('input',ev=>{const t=ev.target;if(t.dataset.f)lead[t.dataset.f]=t.value;else if(t.dataset.s)lead.subs[t.dataset.s][t.dataset.k]=t.value;keepDraft()});
+    f.onsubmit=ev=>{
+      ev.preventDefault();
+      if(!lead.name.trim()){f.querySelector('[data-f="name"]').focus();toast(L('اسم لیدر را وارد کنید','Enter the leader name'));return}
+      data.leader.push({...lead,subs:lead.subs.map(s=>({...s})),id:Date.now(),date:day});
+      save();lists(page);toast(L('فرم ثبت شد','Form saved'));
+    };
+    lists(page);return;
+  }
   const inputs={
     truck:truckForm,
-    activity:()=>field(L('اسم','Name'),'name')+field(L('تایم (دقیقه)','Time (minutes)'),'min','type="number" min="0"')+ranks(),
+    activity:()=>field(L('اسم','Name'),'name','list="names"')+field(L('تایم (دقیقه)','Time (minutes)'),'min','type="number" min="0"')+ranks(),
     fw:()=>field(L('اسم','Name'),'name')+field(L('رفرال','Referral'),'ref')+field(L('دلیل','Reason'),'reason')+field(L('مجموع FW','Total FW'),'total','type="number" min="1" value="1"')+ranks(),
     kick:()=>field(L('اسم','Name'),'name')+field(L('رفرال','Referral'),'ref')+field(L('تعداد FW','FW count'),'fw','type="number" min="0"')+field(L('تعداد FP','FP count'),'fp','type="number" min="0"')+field(L('دلیل','Reason'),'reason')+ranks(),
     points:()=>field(L('اسم','Name'),'name')+field(L('رفرال','Referral'),'ref')+field(L('دلیل','Reason'),'reason')+ranks()
   };
-  app.innerHTML=top+dayPick()+(page==='ffa'?ffaForm():`<form class="glass">${inputs[page]()}<button class="main">${L('ثبت','Save')}</button></form><div id="lists" style="margin-top:16px"></div>`);
+  app.innerHTML=top+dayPick()+(page==='ffa'?ffaForm():`<form class="glass">${inputs[page]()}<button class="main">${L('ثبت','Save')}</button></form><div id="lists" style="margin-top:16px"></div>`+names());
   document.getElementById('day').onchange=ev=>{day=ev.target.value||today();render()};
   const form=app.querySelector('form');
   if(page==='truck'){
@@ -200,11 +353,17 @@ function render(){
 function copy(b){
   const id=b.dataset.copy;
   const t=id.startsWith('r:')?reportText(id.slice(2))
+    :id==='leave'?monthList().map(text.leave).join('\n')
+    :id==='balance'?balances().map(balanceText).join('\n')
+    :id==='leader'?ofDay('leader').map(leaderText).join('\n\n\n')
     :id==='high'?ofDay('act').filter(e=>e.min>=330).map(text.act).join('\n')
     :id==='low'?ofDay('act').filter(e=>e.min<180).map(text.act).join('\n')
     :ofDay(id).map(text[id]).join('\n');
-  const done=()=>{b.textContent=L('کپی شد','Copied');setTimeout(()=>b.textContent=L('کپی همه','Copy all'),1500)};
-  const fallback=()=>{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();if(document.execCommand('copy'))done();else b.textContent=L('کپی نشد','Copy failed');a.remove()};
+  put(b,t);
+}
+function put(b,t){
+  const done=()=>toast(L('کپی شد','Copied'));
+  const fallback=()=>{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();if(document.execCommand('copy'))done();else toast(L('کپی نشد','Copy failed'));a.remove()};
   navigator.clipboard?navigator.clipboard.writeText(t).then(done,fallback):fallback();
 }
 function sure(b){
@@ -221,8 +380,13 @@ document.addEventListener('click',ev=>{
   if(b.dataset.add){const a=b.dataset.add,i=app.querySelector(`[data-new="${a}"]`),v=i.value.trim();if(v){draft[a].push(v);i.value='';document.getElementById('l-'+a).innerHTML=items(a)}i.focus()}
   if(b.dataset.rm){const [a,i]=b.dataset.rm.split(':');draft[a].splice(Number(i),1);document.getElementById('l-'+a).innerHTML=items(a)}
   if(b.dataset.copy)copy(b);
+  if(b.dataset.one){const e=[...data.leader,...Object.values(data.reports).flatMap(r=>r.leader||[])].find(x=>x.id==b.dataset.one);if(e)put(b,leaderText(e))}
+  if(b.hasAttribute('data-copyform'))put(b,leaderText(lead));
+  if(b.hasAttribute('data-addsub')){lead.subs.push(blankSub());keepDraft();render()}
+  if(b.dataset.rmsub){lead.subs.splice(Number(b.dataset.rmsub),1);keepDraft();render()}
+  if(b.hasAttribute('data-reset')&&sure(b)){lead=blankLeader();keepDraft();render()}
   if(b.dataset.del){data[k]=data[k].filter(e=>e.id!=b.dataset.del);save();lists(page)}
-  if(b.hasAttribute('data-clear')&&sure(b)){data[k]=data[k].filter(e=>e.date!==day);save();lists(page)}
+  if(b.hasAttribute('data-clear')&&sure(b)){data[k]=data[k].filter(e=>k==='leave'?!(e.jy===jy&&e.jm===jm):e.date!==day);save();lists(page)}
   if(b.hasAttribute('data-send'))send(k);
   if(b.dataset.drop&&sure(b)){delete data.reports[b.dataset.drop];save();render()}
 });
