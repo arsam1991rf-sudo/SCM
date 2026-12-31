@@ -337,9 +337,138 @@ label{position:relative}
 #sug button{width:100%;text-align:start;background:#ffffff0d;border-color:transparent}
 #sug button:hover{background:#f0364d33}
 @media(prefers-reduced-motion:reduce){.panel,.days,.scroll button,#sug button{animation:none!important}}
+#msearch{margin-bottom:14px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.mcard{display:grid;justify-items:center;gap:6px;padding:14px 8px;text-align:center;color:inherit;text-decoration:none;transition:transform .25s,border-color .25s,box-shadow .25s;animation:itemin .35s calc(var(--i)*.03s) backwards}
+.mcard[hidden]{display:none}.mcard b{overflow-wrap:anywhere;max-width:100%}.mcard small{opacity:.7}
+.mcard:hover,.mcard:focus-visible{transform:translateY(-4px);border-color:#ff2d45;box-shadow:0 0 22px #f0364d66}
+[data-copy="member"]~*{flex:none}
+.box .dash{grid-template-columns:repeat(3,1fr)}.box .dash .stat b{font-size:1.35rem}
+@media(max-width:520px){.box .dash{grid-template-columns:repeat(2,1fr)}.head{flex-wrap:wrap}}
+#bday{position:fixed;z-index:15;top:92px;left:12px;display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:30px;font-weight:700;letter-spacing:.04em;background:linear-gradient(120deg,#d91e36,#7a0e22,#b8860b,#d91e36);background-size:300% 100%;border:1px solid #ffd84d;animation:bdshine 3s linear infinite,bdin .6s cubic-bezier(.2,1.6,.4,1)!important;box-shadow:0 0 20px #ffd84d77}
+#bday[hidden]{display:none}#bday .i{font-size:1.4rem;color:#ffd84d}
+@keyframes bdshine{to{background-position:-300% 0}}
+@keyframes bdin{from{transform:scale(0) rotate(-20deg)}}
+#party{position:fixed;inset:0;z-index:48;overflow:hidden;background:radial-gradient(circle,#4a0d1cf5,#070203fa 70%);animation:fade .4s}
+#party canvas{position:absolute;inset:0;width:100%;height:100%}
+#party .stage{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px;animation:popin .7s .15s cubic-bezier(.2,1.5,.4,1) backwards}
+#party button{animation:none;box-shadow:none}
+#party .blow{background:none;border:0;padding:0}
+#party .cake{width:min(300px,70vw,44vh);filter:drop-shadow(0 10px 30px #f0364d88)}
+#party .flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .25s calc(var(--i)*.09s) infinite alternate;filter:drop-shadow(0 0 8px #ffb02e);transition:opacity .25s}
+@keyframes flick{to{transform:scale(.86,1.12) rotate(4deg)}}
+#party .smoke{opacity:0}
+#party.out .flame{opacity:0;animation:none}
+#party.out .smoke{animation:puff 1.6s ease-out forwards}
+@keyframes puff{0%{opacity:.8}100%{opacity:0;transform:translateY(-36px)}}
+#party h3{margin:16px 0 0;font-family:Cinzel,Georgia,serif;font-size:clamp(1.3rem,6vw,2.8rem);letter-spacing:.08em;white-space:nowrap}
+#party h3 span{display:inline-block;animation:wave 1.4s calc(var(--i)*.07s) ease-in-out infinite}
+@keyframes wave{50%{transform:translateY(-9px);color:#ffd84d}}
+#party h4{margin:2px 0;font-family:Cinzel,Georgia,serif;font-size:clamp(2.8rem,14vw,6rem);letter-spacing:.2em;color:#ffd84d;text-shadow:0 0 20px #f0364d,0 0 50px #f0364d;animation:popin .8s .6s cubic-bezier(.2,1.6,.4,1) backwards}
+#party p{opacity:.8;margin:6px 0 0}
+#party .shut{position:absolute;top:14px;right:14px;width:42px;height:42px;padding:0;font-size:1.4rem}
+.balloon{position:absolute;bottom:-140px;width:46px;height:58px;border-radius:50% 50% 48% 48%;background:radial-gradient(circle at 32% 28%,#fff9,var(--c) 30%);animation:up calc(7s + var(--i)*.6s) calc(var(--i)*.35s) linear infinite}
+.balloon::after{content:"";position:absolute;top:100%;left:50%;width:1px;height:60px;background:#ffffff77}
+@keyframes up{50%{translate:22px -60vh}to{translate:0 calc(-100vh - 220px)}}
+@media(prefers-reduced-motion:reduce){#bday,#party *{animation:none!important}.balloon{display:none}}
+*::-webkit-scrollbar{width:10px;height:10px}
+*::-webkit-scrollbar-track{background:#12050899;border-radius:10px}
+*::-webkit-scrollbar-thumb{background:linear-gradient(#f0364d,#7a0e22);border-radius:10px;border:2px solid #120508}
+*::-webkit-scrollbar-thumb:hover{background:linear-gradient(#ff6478,#c01a32);box-shadow:0 0 8px #f0364d}
+*::-webkit-scrollbar-button{display:none}*::-webkit-scrollbar-corner{background:transparent}
+html::-webkit-scrollbar{width:12px}html::-webkit-scrollbar-track{background:#090304;border-radius:0}
+.panel::-webkit-scrollbar,.panel .scroll::-webkit-scrollbar{width:6px}.panel::-webkit-scrollbar-track,.panel .scroll::-webkit-scrollbar-track{background:transparent}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:#c01a32 #120508}}
+.mform{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;padding:14px;margin-bottom:14px}.mform label{flex:1;min-width:160px}
+.mform.need{border-color:#ffd84d99}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.filters button.sel{background:linear-gradient(160deg,#d91e36,#7a0e22);border-color:#ff8d9a}
+.mtools{display:flex;gap:8px;justify-content:flex-end;margin-bottom:10px}
+.mcard.noref{border-color:#ffd84d66}
+.erow{display:grid;grid-template-columns:86px 1fr 36px;gap:8px;align-items:center;margin-bottom:8px}.erow>button{padding:6px 0}
+.eleave{display:flex;gap:8px;align-items:center}
+.medit .acts{justify-content:flex-start;flex-wrap:wrap}
+form.medit{display:block;padding:0}.erow input{width:100%;min-width:0}.eleave input{flex:1}.mform{display:flex}
+#ask{position:fixed;inset:0;z-index:46;display:grid;place-items:center;padding:16px;background:#050102cc;animation:fade .2s}
+.askbox{width:min(400px,100%);max-height:calc(100vh - 32px);overflow:auto;text-align:center;padding:24px 20px 18px;border-radius:22px;border:1px solid #ff647866;background:linear-gradient(165deg,#2b0a13,#0b0305);box-shadow:0 24px 70px #000d,0 0 34px #f0364d55;animation:popin .35s cubic-bezier(.2,1.4,.4,1)}
+.askicon{width:74px;height:74px;margin:0 auto 12px;display:grid;place-items:center;border-radius:50%;font-size:2.3rem;color:#4dec9a;border:2px solid currentColor;box-shadow:0 0 24px #4dec9a55,inset 0 0 18px #4dec9a33;animation:askpulse 1.6s ease-in-out infinite}
+.danger .askicon{color:#ff4d63;box-shadow:0 0 24px #f0364d77,inset 0 0 18px #f0364d44}
+@keyframes askpulse{50%{transform:scale(1.08)}}
+.askbox h3{margin:0 0 6px;font-size:1.3rem}.askbox p{margin:0;opacity:.8;overflow-wrap:anywhere}
+.askbox ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px;text-align:start;font-size:.9rem}
+.askbox li{padding:8px 12px;border-radius:10px;background:#ffffff0d;border:1px solid #ffffff1c;overflow-wrap:anywhere}
+.askacts{display:flex;gap:10px;margin-top:18px}.askacts button{flex:1;padding:11px 8px;animation:none!important}
+.askacts [data-a="1"]{background:linear-gradient(160deg,#d91e36,#7a0e22);border-color:#ff8d9a;font-weight:700}
+@media(prefers-reduced-motion:reduce){#ask,.askbox,.askicon{animation:none}}
+html.locked,html.locked body{overflow:hidden}
+html.locked body>*:not(#login):not(.bg){visibility:hidden!important}
+#login{position:fixed;inset:0;z-index:55;overflow:auto;display:grid;padding:16px;background:radial-gradient(circle at 50% 30%,#4a0d1c99,#050102ee 70%);transition:opacity .45s,transform .45s}
+html:not(.locked) #login{opacity:0;transform:scale(1.15);pointer-events:none}
+.embers{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.embers i{position:absolute;bottom:-10px;width:3px;height:3px;border-radius:50%;background:#ff5a6e;box-shadow:0 0 8px 2px #f0364d;animation:ember var(--d) var(--w) linear infinite;opacity:0}
+@keyframes ember{10%{opacity:.9}100%{transform:translate(30px,-105vh);opacity:0}}
+form.lcard{display:block;position:relative;overflow:hidden;margin:auto;width:min(390px,100%);padding:30px 26px 22px;text-align:center;border-radius:24px;border:1px solid #ff647855;background:linear-gradient(165deg,#22080fee,#090203f2);box-shadow:0 30px 90px #000d,0 0 50px #f0364d33;animation:lin .8s cubic-bezier(.2,1.3,.4,1) backwards}
+@keyframes lin{from{opacity:0;transform:translateY(40px) scale(.9)}}
+.corner{position:absolute;width:26px;height:26px;border:2px solid #f0364d;pointer-events:none}
+.corner.a{top:10px;left:10px;border-width:2px 0 0 2px;border-radius:10px 0 0 0}.corner.b{bottom:10px;right:10px;border-width:0 2px 2px 0;border-radius:0 0 10px 0}
+.scan{position:absolute;left:0;right:0;top:-4px;height:2px;background:linear-gradient(90deg,transparent,#ff6478,transparent);animation:scan 3.6s linear infinite;pointer-events:none}
+@keyframes scan{to{transform:translateY(640px)}}
+.lemblem{position:relative;width:112px;height:112px;margin:4px auto 18px}
+.lemblem img{width:100%;height:100%;border-radius:50%;animation:beat 1.8s ease-in-out infinite}
+.lemblem u{position:absolute;inset:-9px;border-radius:50%;border:2px solid transparent;border-top-color:#f0364d;border-bottom-color:#f0364d55;animation:spin 2.6s linear infinite}
+.lemblem u+u{inset:-17px;border-width:1px;border-style:dashed;border-color:#ff647855;animation:spin 11s linear infinite reverse}
+.lcard h2{margin:0;font-family:Cinzel,Georgia,serif;font-size:1.45rem;letter-spacing:.12em;text-shadow:0 0 18px #f0364d99}
+.lsub{margin:4px 0 20px;font-size:.7rem;letter-spacing:.5em;color:#ff8d9a}
+.lfield{position:relative;display:flex;align-items:center;gap:10px;margin-bottom:12px;padding:0 14px;border-radius:14px;border:1px solid #ffffff26;background:#0007;transition:border-color .25s,box-shadow .25s}
+.lfield:focus-within{border-color:#ff6478;box-shadow:0 0 0 3px #f0364d33,0 0 20px #f0364d44}
+.lfield>.i{color:#ff6478;font-size:1.3rem}
+.lcard .lfield input{flex:1;min-width:0;width:100%;border:0;background:none;outline:0;box-shadow:none;padding:14px 0;color:#fff;font:inherit;font-size:16px}
+#login button{animation:none}
+#login .eye{background:none;border:0;box-shadow:none;padding:4px;font-size:1.2rem;opacity:.6}
+#login .eye.on{opacity:1;color:#ff6478}
+.lmsg{min-height:1.5em;margin:0 0 8px;font-weight:700;letter-spacing:.06em;font-size:.9rem}
+#login .lgo{position:relative;overflow:hidden;width:100%;padding:14px;border-radius:14px;font-weight:700;font-size:1.05rem;letter-spacing:.2em;background:linear-gradient(160deg,#d91e36,#7a0e22);border-color:#ff8d9a}
+.lgo::after{content:"";position:absolute;top:0;bottom:0;width:35%;left:-50%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,#ffffff55,transparent);animation:shine 2.8s ease-in-out infinite}
+@keyframes shine{55%,100%{left:130%}}
+.checking .lgo{opacity:.75;pointer-events:none}.checking .lgo::after{animation-duration:.7s}
+.checking .lemblem u{animation-duration:.6s}
+.llang{display:flex;gap:6px;justify-content:center;margin-top:14px}
+#login .llang button{padding:5px 12px;font-size:.8rem;background:none}#login .llang button.sel{border-color:#ff6478;background:#f0364d33}
+form.lcard.bad{animation:deny .5s;border-color:#ff2d45;box-shadow:0 0 60px #f0364daa}
+@keyframes deny{15%,55%{transform:translateX(-14px)}35%,75%{transform:translateX(14px)}}
+#login.granted .lcard{border-color:#4dec9a;box-shadow:0 0 70px #4dec9a88}
+#login.granted .lemblem u{border-top-color:#4dec9a;border-bottom-color:#4dec9a88}
+#login.granted .lsub,#login.granted .corner{color:#4dec9a;border-color:#4dec9a}
+@media(max-height:620px){.lemblem{width:78px;height:78px;margin-bottom:14px}.lsub{margin-bottom:12px}}
+@media(prefers-reduced-motion:reduce){#login *,#login .lgo::after,form.lcard{animation:none!important}.embers,.scan{display:none}}
+.side{justify-content:flex-end}
+#burger{width:44px;height:40px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;animation:none!important;flex:none}
+#burger i{display:block;width:20px;height:2px;border-radius:2px;background:#fff;transition:transform .3s,opacity .2s}
+#burger.open i:nth-child(1){transform:translateY(7px) rotate(45deg)}#burger.open i:nth-child(2){opacity:0}#burger.open i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+#burger.float{position:fixed;top:10px;right:12px;z-index:16;background:#2b0a13ee;border-color:#ff6478;box-shadow:0 6px 20px #000a}
+#drawer{position:fixed;inset:0;z-index:42;background:#0008;animation:fade .25s;transition:opacity .3s}
+#drawer aside{position:absolute;top:10px;bottom:10px;right:10px;width:min(270px,calc(100vw - 56px));overflow:auto;padding:18px 14px;border-radius:22px;border:1px solid #ffffff33;background:linear-gradient(165deg,#3a1019b8,#12070ac9 45%,#070304e0);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);box-shadow:inset 0 1px #ffffff33,-20px 0 60px #000b;animation:slidein .38s cubic-bezier(.2,1,.3,1)}
+@keyframes slidein{from{transform:translateX(110%)}}
+#drawer.out{opacity:0;pointer-events:none}#drawer.out aside{transform:translateX(110%);transition:transform .3s}
+#drawer .dclose{position:absolute;top:10px;left:10px;width:34px;height:34px;padding:0;animation:none}
+.dhead{display:grid;justify-items:center;gap:4px;padding:6px 0 14px;margin-bottom:12px;border-bottom:1px solid #ff647855;text-align:center}
+.dhead img{width:66px;height:66px;border-radius:50%;margin-bottom:8px;animation:beat 1.8s ease-in-out infinite}
+.dhead strong{font-family:Cinzel,Georgia,serif;font-size:1.15rem;letter-spacing:.06em}.dhead small{color:#ff8d9a;font-size:.75rem;letter-spacing:.2em}
+#drawer nav{display:grid;gap:8px}
+#drawer nav a{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;color:inherit;text-decoration:none;border:1px solid #ffffff14;background:#ffffff0a;transition:background .2s,border-color .2s,transform .2s;animation:itemin .35s calc(.1s + var(--i)*.06s) backwards}
+#drawer nav a:hover,#drawer nav a:focus-visible{background:#f0364d2e;border-color:#ff6478;transform:translateX(-4px)}
+#drawer nav a.on{background:linear-gradient(160deg,#d91e36cc,#7a0e22cc);border-color:#ff8d9a}
+#drawer nav .i{font-size:1.35rem;color:#ff8d9a}#drawer nav a.on .i{color:#fff}
+#drawer nav span{flex:1;font-weight:700;font-size:.92rem}
+#drawer nav b{min-width:24px;text-align:center;padding:1px 7px;border-radius:20px;background:#ffffff1c;font-size:.75rem}
+#drawer nav b.hot{background:#f0364d;box-shadow:0 0 10px #f0364d}
+.mlink{color:inherit;text-decoration:none;border-bottom:1px dashed #ff647888}
+.head.daily{margin:18px 0 10px}
+@media(max-width:460px){.side{flex-wrap:wrap;row-gap:8px;max-width:250px}.side #burger{width:38px;height:36px}}
+@media(prefers-reduced-motion:reduce){#drawer,#drawer aside,#drawer nav a,.dhead img{animation:none!important}}
 </style>
 </head>
 <body>
+<script>try{if(sessionStorage.getItem('shadow-auth')!=='1')document.documentElement.classList.add('locked')}catch(e){document.documentElement.classList.add('locked')}</script>
 <div id="intro" aria-hidden="true"><i></i><i></i><canvas></canvas><div class="name"><b><span style="--i:0">S</span><span style="--i:1">H</span><span style="--i:2">A</span><span style="--i:3">D</span><span style="--i:4">O</span><span style="--i:5">W</span><span style="--i:6"> </span><span style="--i:7">C</span><span style="--i:8">O</span><span style="--i:9">M</span><span style="--i:10">P</span><span style="--i:11">A</span><span style="--i:12">N</span><span style="--i:13">Y</span></b><small>MANAGEMENT</small></div><em>Click to skip</em></div>
 <noscript><style>#intro{display:none}</style></noscript>
 <div class="bg" aria-hidden="true"></div>
@@ -367,7 +496,7 @@ const fa=d=>new Date(d+'T12:00:00').toLocaleDateString(L('fa-IR','en-GB'),{weekd
 const listOf={activity:'act',fw:'fw',kick:'kick',points:'points',ffa:'ffa',truck:'truck',leader:'leader',leave:'leave'};
 function words(){
   titles={act:L('اکتیویتی','Activity'),fw:L('فکشن وارن','Faction Warn'),kick:L('کیک','Kick'),truck:L('کامیون','Truck'),points:L('ممبر پوینت','Member Point'),ffa:L('برترین‌های اف‌اف‌ای','FFA Top Players'),leader:L('فرم لیدر','Leader Form'),leave:L('مرخصی','Leave')};
-  pages={activity:titles.act,fw:titles.fw,kick:titles.kick,truck:titles.truck,ffa:L('اف‌اف‌ای','FFA'),points:titles.points,leader:titles.leader,leave:titles.leave,report:L('گزارش روزانه','Daily Report')};
+  pages={activity:titles.act,fw:titles.fw,kick:titles.kick,truck:titles.truck,ffa:L('اف‌اف‌ای','FFA'),points:titles.points,leader:titles.leader,leave:titles.leave,files:L('پرونده اعضا','Member Files'),report:L('گزارش روزانه','Daily Report')};
   document.documentElement.lang=lang;document.documentElement.dir=L('rtl','ltr');
   document.querySelectorAll('[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
 }
@@ -423,9 +552,10 @@ const field=(label,name,extra='')=>`<label>${label}<input name="${name}" require
 const dayPick=()=>`<div class="glass box day"><label>${L('تاریخ','Date')}<input type="date" id="day" value="${day}"></label><strong id="dayfa">${fa(day)}</strong></div>`;
 function ffaForm(){
   const old=data.ffa.filter(e=>e.date===day);
-  return `<form class="glass ffa"><h2 dir="auto">${L('Shadow Company برترین‌های اف‌اف‌ای','Shadow Company FFA Top Players')}</h2>${[1,2,3].map(n=>{const e=old.find(o=>o.top===n)||{};return `<div class="top"><b dir="ltr">Top ${n}</b>${field(L('اسم','Name'),'n'+n,`value="${esc(e.name||'')}"`)}${field(L('تعداد کیل','Kills'),'k'+n,`type="number" min="0" value="${e.kills??''}"`)}</div>`}).join('')}<button class="main send">${L('ثبت گزارش روزانه','Submit daily report')}</button><p class="note" id="msg" role="status"></p></form>`;
+  return `<form class="glass ffa"><h2 dir="auto">${L('Shadow Company برترین‌های اف‌اف‌ای','Shadow Company FFA Top Players')}</h2>${[1,2,3].map(n=>{const e=old.find(o=>o.top===n)||{};return `<div class="top"><b dir="ltr">Top ${n}</b>${field(L('اسم','Name'),'n'+n,`value="${esc(e.name||'')}"`)}${field(L('تعداد کیل','Kills'),'k'+n,`type="number" min="0" value="${e.kills??''}"`)}</div>`}).join('')}<button class="main send">${L('ثبت گزارش روزانه','Submit daily report')}</button><button type="button" class="send" data-img="ffa">${L('ساخت عکس','Make image')}</button><p class="note" id="msg" role="status"></p></form>`;
 }
 const PATHS={
+  files:'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6.500 7-6.500s7 2.500 7 6.500M16 4.500a4 4 0 0 1 0 7.500M18 15c2.500.8 4 3 4 6"/>',
   activity:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M12 2v3"/>',
   fw:'<path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17v.1"/>',
   kick:'<circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/>',
@@ -553,6 +683,211 @@ function leaderForm(){
 }
 const keepDraft=()=>{data.leaderDraft=lead;save()};
 function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),1800)}
+/* ---------- member files ---------- */
+const TYPES=['act','fw','kick','points','leave','ffa'];
+const allOf=k=>{const m=new Map();for(const r of Object.values(data.reports))for(const e of r[k]||[])m.set(e.id,e);for(const e of data[k])m.set(e.id,e);return [...m.values()]};
+const splitNames=v=>String(v).split(/[,،]/).map(x=>x.trim()).filter(Boolean);
+/* manual changes made inside the files: {key:{name,ref,refAt,rank,rankAt,added,gone}} */
+const overrides=()=>data.members||=(data.members={});
+function members(){
+  const m=new Map();
+  const add=(name,type,e,ref)=>{
+    name=String(name||'').trim();if(!name)return;
+    const k=norm(name),p=m.get(k)||{name,last:0,act:[],fw:[],points:[],leave:[],truck:[],ffa:[],rank:'',rankAt:0,ref:'',refAt:0};
+    p.last=Math.max(p.last,e.id);if(type)p[type].push(e);
+    ref=String(ref??'').trim();if(ref&&e.id>=p.refAt){p.ref=ref;p.refAt=e.id}
+    if(type&&e.rank&&e.id>=p.rankAt){p.rank=e.rank;p.rankAt=e.id}
+    m.set(k,p);
+  };
+  for(const t of ['act','fw','points','leave','ffa'])for(const e of allOf(t))add(e.name,t,e,e.ref);
+  for(const e of allOf('truck'))for(const n of new Set([...e.people,...e.poter].flatMap(splitNames)))add(n,'truck',e);
+  for(const e of allOf('leader')){add(e.name,'',e,e.referral);e.subs.forEach(s=>add(s.name,'',e,s.ref))}
+  for(const [k,o] of Object.entries(overrides())){
+    if(o.added&&!m.has(k))add(o.name,'',{id:o.added});
+    const p=m.get(k);if(!p)continue;
+    if(o.added)p.last=Math.max(p.last,o.added);
+    if(o.refAt>=p.refAt&&o.refAt){p.ref=o.ref;p.refAt=o.refAt}
+    if(o.rankAt>=p.rankAt&&o.rankAt){p.rank=o.rank;p.rankAt=o.rankAt}
+    if(o.gone&&p.last<=o.gone)m.delete(k);
+  }
+  /* kicked members leave the files, unless they were recorded or added again afterwards */
+  for(const e of allOf('kick')){const k=norm(e.name),p=m.get(k);if(p&&p.last<=e.id)m.delete(k)}
+  for(const p of m.values()){
+    p.total=p.act.reduce((n,e)=>n+e.min,0);
+    p.days=p.leave.filter(e=>e.type==='day').reduce((n,e)=>n+e.amount,0);
+    p.hours=p.leave.filter(e=>e.type==='hour').reduce((n,e)=>n+e.amount,0);
+  }
+  return [...m.values()].sort((a,b)=>(b.rank||0)-(a.rank||0)||a.name.localeCompare(b.name));
+}
+const duration=m=>L(`${Math.floor(m/60)} ساعت و ${m%60} دقیقه`,`${Math.floor(m/60)}h ${m%60}m`);
+const memberName=()=>{try{return decodeURIComponent(location.hash.slice('#member/'.length))}catch(e){return ''}};
+const findMember=()=>members().find(p=>norm(p.name)===norm(memberName()));
+const refBadge=p=>p.ref?`<span class="tag green">${L('کامل','Complete')}</span>`:`<span class="tag yellow">No Referral · ${L('ناقص','Incomplete')}</span>`;
+const filesText=()=>members().map(p=>`${p.rank?'R'+p.rank+' | ':''}${p.name} | ${L('رفرال','Referral')}: ${p.ref||'No Referral'} | ${L('مجموع دیوتی','Total duty')}: ${p.total} ${L('دقیقه','min')} | FW: ${p.fw.length}`).join('\n');
+const byDate=l=>[...l].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id);
+function memberSections(p){
+  return [
+    [L('تایم دیوتی','Duty time'),byDate(p.act).map(e=>[jToday(e.date),`${e.min} ${L('دقیقه','min')}`,color(e.min)])],
+    [L('مرخصی‌ها','Leaves'),byDate(p.leave).map(e=>[jText(e),amountText(e),''])],
+    [L('اف‌دبلیو (وارن)','FW (warns)'),byDate(p.fw).map(e=>[jToday(e.date),e.reason||'—','red'])],
+    [L('ممبر پوینت','Member points'),byDate(p.points).map(e=>[jToday(e.date),e.reason||'—','green'])],
+    [L('کامیون','Trucks'),byDate(p.truck).map(e=>[jToday(e.date),e.faction,''])],
+    [L('اف‌اف‌ای','FFA'),byDate(p.ffa).map(e=>[jToday(e.date),`Top ${e.top} | ${e.kills} Kill`,''])]
+  ];
+}
+const memberStats=p=>[[L('مجموع دیوتی','Total duty'),duration(p.total),'green'],[L('روزهای ثبت‌شده','Days recorded'),p.act.length,''],[L('لو اکتیو','Low activity'),p.act.filter(e=>e.min<180).length,'red'],['FW',p.fw.length,'red'],[L('مرخصی','Leave'),L(`${p.days} روز و ${p.hours} ساعت`,`${p.days}d ${p.hours}h`),'yellow'],[L('دفعات مرخصی','Leave requests'),p.leave.length,'yellow']];
+function memberText(){
+  const p=findMember();if(!p)return '';
+  return [`${p.name}${p.rank?' | R'+p.rank:''} | ${L('رفرال','Referral')}: ${p.ref||'No Referral'}`,'',...memberStats(p).map(s=>`${s[0]}: ${s[1]}`),...memberSections(p).filter(s=>s[1].length).flatMap(([t,rows])=>['',t+':',...rows.map(r=>`${r[0]} | ${r[1]}`)])].join('\n');
+}
+let fileFilter='all';
+function filesPage(){
+  const all=members(),missing=all.filter(p=>!p.ref).length;
+  const cards=all.map((p,i)=>`<a class="glass mcard ${p.ref?'':'noref'}" style="--i:${Math.min(i,20)}" href="#member/${encodeURIComponent(p.name)}" data-name="${esc(norm(p.name+' '+p.ref))}">${p.rank?`<span class="tag yellow">R${esc(p.rank)}</span>`:'<span class="tag">—</span>'}<b dir="auto">${esc(p.name)}</b><small dir="auto">${p.ref?L('رفرال','Ref')+': '+esc(p.ref):''}</small>${refBadge(p)}<small>${duration(p.total)}</small></a>`).join('');
+  return `<form class="glass mform" data-mform="new"><label>${L('اسم','Name')}<input name="name" dir="auto" autocomplete="off" required></label><label>${L('رفرال','Referral')}<input name="ref" dir="auto" autocomplete="off"></label><button class="main">${L('افزودن عضو','Add member')}</button></form>
+  <input id="msearch" dir="auto" autocomplete="off" placeholder="${L('جستجوی اسم یا رفرال…','Search name or referral…')}">
+  <div class="filters">${[['all',L('همه','All')+` (${all.length})`],['missing','No Referral'+` (${missing})`],['done',L('کامل','Complete')+` (${all.length-missing})`]].map(([v,t])=>`<button type="button" data-mf="filter" data-v="${v}" class="${fileFilter===v?'sel':''}">${t}</button>`).join('')}</div>`+box(L('اعضا','Members'),'files',all.length?`<div class="mgrid">${cards}</div>`:`<p class="empty">${L('هنوز عضوی ثبت نشده.','No members recorded yet.')}</p>`);
+}
+function filterCards(){
+  const q=norm(document.getElementById('msearch')?.value||'');
+  document.querySelectorAll('.mcard').forEach(c=>{const no=c.classList.contains('noref');c.hidden=!c.dataset.name.includes(q)||(fileFilter==='missing'&&!no)||(fileFilter==='done'&&no)});
+}
+let editing=false;
+addEventListener('hashchange',()=>editing=false);
+function editForm(p){
+  const rows=(type,title,input)=>p[type].length?`<div class="part"><h3>${title}</h3>${byDate(p[type]).map(e=>`<div class="erow"><small dir="ltr">${esc(type==='leave'?jText(e):jToday(e.date))}</small>${input(e)}<button type="button" data-mf="rdel" data-type="${type}" data-id="${e.id}" aria-label="${L('حذف','Delete')}">×</button></div>`).join('')}</div>`:'';
+  const reason=t=>e=>`<input data-edit="${t}" data-id="${e.id}" data-key="reason" value="${esc(e.reason||'')}" dir="auto">`;
+  return `<form class="medit" data-mform="edit"><div class="part"><h3>${L('مشخصات','Details')}</h3><div class="fields"><label>${L('اسم','Name')}<input name="name" value="${esc(p.name)}" dir="auto" required></label><label>${L('رفرال','Referral')}<input name="ref" value="${esc(p.ref)}" dir="auto"></label><label>${L('رنک','Rank')}<select name="rank"><option value="">—</option>${[10,9,8,7,6,5,4,3,2,1].map(n=>`<option value="${n}" ${n==p.rank?'selected':''}>R${n}</option>`).join('')}</select></label></div>${p.ref?`<button type="button" data-mf="refdel">${L('حذف رفرال','Delete referral')}</button>`:''}</div>
+  ${rows('act',L('تایم دیوتی (دقیقه)','Duty time (minutes)'),e=>`<input type="number" min="0" data-edit="act" data-id="${e.id}" data-key="min" value="${e.min}" required>`)}
+  ${rows('fw',L('اف‌دبلیو (دلیل)','FW (reason)'),reason('fw'))}
+  ${rows('leave',L('مرخصی (تعداد)','Leave (amount)'),e=>`<span class="eleave"><input type="number" min="1" max="${e.type==='hour'?3:31}" data-edit="leave" data-id="${e.id}" data-key="amount" value="${e.amount}" required><small>${e.type==='hour'?L('ساعت','h'):L('روز','days')}</small></span>`)}
+  ${rows('points',L('ممبر پوینت (دلیل)','Points (reason)'),reason('points'))}
+  <div class="part"><h3>${L('افزودن تایم دیوتی','Add duty time')}</h3><div class="fields"><label>${L('تاریخ','Date')}<input type="date" name="newDate" value="${today()}"></label><label>${L('دقیقه','Minutes')}<input type="number" min="0" name="newMin"></label></div></div>
+  <div class="part"><h3>${L('افزودن FW','Add FW')}</h3><label>${L('دلیل','Reason')}<input name="newFw" dir="auto"></label></div>
+  <div class="acts"><button class="main">${L('ذخیره تغییرات','Save changes')}</button><button type="button" data-mf="edit">${L('انصراف','Cancel')}</button></div></form>`;
+}
+function memberPage(){
+  const p=findMember();
+  if(!p)return `<p class="glass box empty">${L('این عضو در پرونده‌ها نیست.','This member is not in the files.')}</p>`;
+  const tools=`<div class="mtools"><button type="button" data-mf="edit">${editing?L('بستن ویرایش','Close editor'):L('ویرایش','Edit')}</button><button type="button" data-mf="mdel">${L('حذف پرونده','Delete file')}</button></div>`;
+  if(editing)return tools+`<section class="glass box">${editForm(p)}</section>`;
+  const need=p.ref?'':`<form class="glass mform need" data-mform="ref"><label>No Referral · ${L('پرونده ناقص است، رفرال را وارد کنید','The file is incomplete, add the referral')}<input name="ref" dir="auto" autocomplete="off" required></label><button class="main">${L('ثبت رفرال','Save referral')}</button></form>`;
+  const sections=memberSections(p).map(([t,rows])=>`<div class="part"><h3>${t}<span class="tag">${rows.length}</span></h3>${rows.map(r=>`<div class="chip"><span dir="auto" class="${r[2]}">${esc(r[1])}</span><small dir="ltr">${esc(r[0])}</small></div>`).join('')||`<p class="empty">${L('موردی ندارد.','None.')}</p>`}</div>`).join('');
+  return tools+need+box(`<bdi>${esc(p.name)}</bdi> ${p.rank?`<span class="tag yellow">R${esc(p.rank)}</span>`:''} ${refBadge(p)}${p.ref?` <small>${L('رفرال','Referral')}: <bdi>${esc(p.ref)}</bdi></small>`:''}`,'member',`<div class="dash">${memberStats(p).map(s=>`<div class="glass stat"><b class="${s[2]}" dir="auto">${s[1]}</b><span>${s[0]}</span></div>`).join('')}</div>${sections}`);
+}
+/* apply a change to the live list and to the saved daily reports alike */
+function eachList(type,fn){data[type]=fn(data[type]);for(const r of Object.values(data.reports))if(r[type])r[type]=fn(r[type])}
+function rename(from,to){
+  const old=norm(from),swap=v=>norm(v)===old?to:v;
+  for(const t of TYPES)eachList(t,l=>l.map(e=>({...e,name:swap(e.name)})));
+  eachList('truck',l=>l.map(e=>({...e,people:e.people.flatMap(splitNames).map(swap),poter:e.poter.flatMap(splitNames).map(swap)})));
+  const leader=e=>({...e,name:swap(e.name),subs:e.subs.map(s=>({...s,name:swap(s.name)}))});
+  eachList('leader',l=>l.map(leader));if(data.leaderDraft)lead=data.leaderDraft=leader(data.leaderDraft);
+  const o=overrides();if(o[old]&&norm(to)!==old){o[norm(to)]={...o[old],...o[norm(to)],name:to};delete o[old]}
+}
+const entry=name=>overrides()[norm(name)]||=(overrides()[norm(name)]={name});
+document.addEventListener('input',ev=>{if(ev.target.id==='msearch')filterCards()});
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-mf]');if(!b)return;
+  const act=b.dataset.mf;
+  if(act==='filter'){fileFilter=b.dataset.v;b.parentElement.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));filterCards();return}
+  if(act==='edit'){editing=!editing;render();return}
+  const p=findMember();if(!p)return;
+  if(act==='mdel'){if(!sure(b))return;Object.assign(entry(p.name),{gone:Date.now(),added:0});save();location.hash='#files';return}
+  if(act==='refdel'){Object.assign(entry(p.name),{ref:'',refAt:Date.now()});save();render();return}
+  if(act==='rdel'){eachList(b.dataset.type,l=>l.filter(e=>e.id!=b.dataset.id));entry(p.name).added||=Date.now();save();render()}
+});
+document.addEventListener('submit',ev=>{
+  const f=ev.target,kind=f.dataset.mform;if(!kind)return;
+  ev.preventDefault();
+  const v=Object.fromEntries(new FormData(f)),now=Date.now();
+  if(kind==='new'){
+    const name=v.name.trim();if(!name)return;
+    const exists=members().some(p=>norm(p.name)===norm(name)),o=entry(name);
+    o.added=now;o.gone=0;if(v.ref.trim()){o.ref=v.ref.trim();o.refAt=now}
+    save();render();toast(exists?L('این عضو از قبل پرونده داشت','That member already had a file'):L('پرونده ساخته شد','File created'));return;
+  }
+  const p=findMember();if(!p)return;
+  if(kind==='ref'){Object.assign(entry(p.name),{ref:v.ref.trim(),refAt:now});save();render();toast(L('رفرال ثبت شد','Referral saved'));return}
+  const name=v.name.trim();if(!name)return;
+  if(v.newMin!==''&&!v.rank){toast(L('برای ثبت دیوتی، رنک را انتخاب کنید','Choose a rank to add duty time'));return}
+  const renamed=norm(name)!==norm(p.name);
+  if(!f.dataset.ok){
+    const lines=editSummary(f,p,v),merge=renamed&&members().some(x=>norm(x.name)===norm(name));
+    if(!lines.length){toast(L('چیزی تغییر نکرده','Nothing changed'));return}
+    ask({title:L('مطمئنی ویرایش ثبت شود؟','Save these changes?'),note:merge?L('عضوی با این اسم هست؛ دو پرونده یکی می‌شوند.','A member with that name exists; the two files will be merged.'):`<bdi>${esc(p.name)}</bdi>`,lines,yes:L('بله، ثبت کن','Yes, save')}).then(y=>{if(y&&f.isConnected){f.dataset.ok=1;f.requestSubmit()}});
+    return;
+  }
+  f.querySelectorAll('[data-edit]').forEach(i=>{
+    const key=i.dataset.key,value=key==='reason'?i.value.trim():Number(i.value);
+    eachList(i.dataset.edit,l=>l.map(e=>e.id==i.dataset.id?{...e,[key]:value}:e));
+  });
+  if(name!==p.name)rename(p.name,name);
+  const o=entry(name);o.name=name;o.added||=now;
+  if(v.ref.trim()!==p.ref){o.ref=v.ref.trim();o.refAt=now}
+  if(v.rank!==String(p.rank)){o.rank=v.rank;o.rankAt=now}
+  if(v.newMin!=='')data.act.push({id:now+1,name,rank:v.rank,min:Number(v.newMin),date:v.newDate||today()});
+  if(v.newFw.trim())data.fw.push({id:now+2,name,rank:v.rank,ref:v.ref.trim(),reason:v.newFw.trim(),total:p.fw.length+1,date:today()});
+  editing=false;save();toast(L('ذخیره شد','Saved'));
+  if(renamed)location.replace('#member/'+encodeURIComponent(name));else render();
+});
+/* ---------- rank tabs and "needs member point" ---------- */
+let highFrom=7;try{highFrom=Number(localStorage.getItem('shadow-high'))||7}catch(e){}
+const rankGroups={
+  high:{title:()=>L('های رنک','High Rank'),has:p=>+p.rank>=highFrom},
+  all:{title:()=>L('ممبرها','Members'),has:()=>true},
+  new:{title:()=>L('نیو ممبر','New Members'),has:p=>+p.rank===1||+p.rank===2}
+};
+const groupMembers=g=>members().filter(rankGroups[g].has);
+/* everything recorded for these members, grouped by day */
+function groupDays(g){
+  const list=groupMembers(g),days={};
+  const add=(date,p,what,cls)=>{const d=days[date]||=new Map(),k=norm(p.name);if(!d.has(k))d.set(k,{p,items:[]});d.get(k).items.push([what,cls])};
+  for(const p of list){
+    p.act.forEach(e=>add(e.date,p,`${L('دیوتی','Duty')} ${e.min} ${L('دقیقه','min')}`,color(e.min)));
+    p.fw.forEach(e=>add(e.date,p,`FW: ${e.reason||'—'}`,'red'));
+    p.points.forEach(e=>add(e.date,p,`${L('ممبر پوینت','Member point')}: ${e.reason||'—'}`,'green'));
+    p.leave.forEach(e=>add(e.date,p,`${L('مرخصی','Leave')} ${amountText(e)}`,'yellow'));
+    p.truck.forEach(e=>add(e.date,p,`${L('کامیون','Truck')} ${e.faction}`,''));
+  }
+  return Object.keys(days).sort().reverse().map(date=>[date,[...days[date].values()].sort((a,b)=>(b.p.rank||0)-(a.p.rank||0))]);
+}
+const rankText=g=>groupDays(g).map(([date,rows])=>`${fa(date)}:\n${rows.map(r=>`${r.p.rank?'R'+r.p.rank+' | ':''}${r.p.name} | ${r.items.map(i=>i[0]).join(' | ')}`).join('\n')}`).join('\n\n');
+const memberLink=p=>`<a class="mlink" href="#member/${encodeURIComponent(p.name)}"><bdi>${esc(p.name)}</bdi></a>`;
+function rankPage(g){
+  const list=groupMembers(g),days=groupDays(g);
+  const pick=g==='high'?`<div class="glass day"><label>${L('های رنک از رنک','High rank starts at')}<select id="highfrom">${[10,9,8,7,6,5,4,3].map(n=>`<option value="${n}" ${n===highFrom?'selected':''}>R${n}</option>`).join('')}</select></label></div>`:'';
+  const people=list.map((p,i)=>`<div class="row"><b>${p.rank?'R'+esc(p.rank):'—'}</b><span>${memberLink(p)}</span><span class="t">${duration(p.total)}</span></div>`).join('');
+  return pick+box(`${L('لیست اعضا','Member list')} (${list.length})`,'rankmembers',people||`<p class="empty">${L('کسی در این گروه نیست.','Nobody in this group yet.')}</p>`)
+  +`<div class="head daily"><h3>${L('ثبت‌های روزانه','Daily records')}</h3><div class="acts"><button type="button" data-copy="rankdays">${L('کپی همه','Copy all')}</button></div></div>`
+  +(days.map(([date,rows])=>`<details class="glass box"><summary>${fa(date)} <span class="tag">${rows.length}</span></summary>${rows.map(r=>`<div class="row"><b>${r.p.rank?'R'+esc(r.p.rank):'—'}</b><span>${memberLink(r.p)}</span>${r.items.map(i=>`<span class="tag ${i[1]}" dir="auto">${esc(i[0])}</span>`).join('')}</div>`).join('')}</details>`).join('')||`<p class="glass box empty">${L('هنوز چیزی ثبت نشده.','Nothing recorded yet.')}</p>`);
+}
+/* anyone with 330+ duty minutes on a day is waiting for a member point */
+function needList(){
+  const days={};
+  for(const p of members())for(const e of p.act){
+    if(e.min<330)continue;
+    const d=days[e.date]||=new Map(),k=norm(p.name);
+    if(!d.has(k)||d.get(k).min<e.min)d.set(k,{p,min:e.min,date:e.date,done:p.points.some(x=>x.date===e.date)});
+  }
+  return Object.keys(days).sort().reverse().map(date=>[date,[...days[date].values()].sort((a,b)=>b.min-a.min)]);
+}
+const needCount=()=>needList().reduce((n,[,rows])=>n+rows.filter(r=>!r.done).length,0);
+const needText=()=>needList().map(([date,rows])=>[date,rows.filter(r=>!r.done)]).filter(d=>d[1].length).map(([date,rows])=>`${fa(date)}:\n${rows.map(r=>`${r.p.rank?'R'+r.p.rank+' | ':''}${r.p.name} | ${L('رفرال','Referral')}: ${r.p.ref||'No Referral'} | ${r.min} ${L('دقیقه','min')}`).join('\n')}`).join('\n\n');
+function needPage(){
+  const days=needList();
+  return `<p class="glass box small">${L('هر کس در یک روز ۳۳۰ دقیقه یا بیشتر دیوتی داشته باشد خودکار اینجا می‌آید.','Anyone with 330 or more duty minutes in a day shows up here.')}</p>`
+  +`<div class="head daily"><h3>${L('در انتظار پوینت','Waiting for a point')}: ${needCount()}</h3><div class="acts"><button type="button" data-copy="need">${L('کپی همه','Copy all')}</button></div></div>`
+  +(days.map(([date,rows],i)=>{const left=rows.filter(r=>!r.done).length;return `<section class="glass box"><div class="head"><h3>${fa(date)}</h3>${left>1?`<button type="button" data-give="${date}">${L('پوینت به همه','Give all')}</button>`:''}</div>${rows.map(r=>`<div class="row green"><b>${r.p.rank?'R'+esc(r.p.rank):'—'}</b><span>${memberLink(r.p)}</span><span class="t">${r.min} ${L('دقیقه','min')}</span>${r.done?`<span class="tag green">✓ ${L('پوینت داده شد','Point given')}</span>`:`<button type="button" data-give="${date}" data-who="${esc(r.p.name)}">${L('ثبت پوینت','Give point')}</button>`}</div>`).join('')}</section>`}).join('')||`<p class="glass box empty">${L('فعلاً کسی نیست.','Nobody is waiting.')}</p>`);
+}
+function givePoints(date,who){
+  const rows=(needList().find(d=>d[0]===date)?.[1]||[]).filter(r=>!r.done&&(!who||norm(r.p.name)===norm(who)));
+  rows.forEach((r,i)=>data.points.push({id:Date.now()+i,name:r.p.name,rank:r.p.rank,ref:r.p.ref,reason:L(`اکتیویتی بالا (${r.min} دقیقه)`,`High activity (${r.min} min)`),date}));
+  if(rows.length){save();render();toast(L(`${rows.length} پوینت ثبت شد`,`${rows.length} point(s) added`));sfx.ok()}
+}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-give]');if(b)givePoints(b.dataset.give,b.dataset.who)});
+document.addEventListener('change',ev=>{if(ev.target.id!=='highfrom')return;highFrom=Number(ev.target.value);try{localStorage.setItem('shadow-high',highFrom)}catch(e){}render()});
+const subPage=h=>h.startsWith('member/')||h==='need'||(h.startsWith('rank/')&&!!rankGroups[h.slice(5)]);
 function send(k){
   const list=ofDay(k),msg=document.getElementById('msg');
   if(!list.length){msg.textContent=L('برای این روز چیزی ثبت نشده.','Nothing recorded for this day.');return}
@@ -561,12 +896,19 @@ function send(k){
 }
 function render(){
   const page=location.hash.slice(1);
-  document.documentElement.classList.toggle('home',!pages[page]);
+  const isMember=page.startsWith('member/');
+  document.documentElement.classList.toggle('home',!pages[page]&&!subPage(page));
+  if(subPage(page)&&!isMember){
+    const g=page.slice(5);
+    app.innerHTML=`<a class="glass back" href="#home">${L('بازگشت','Back')}</a><h2>${page==='need'?'Need to Member Point':rankGroups[g].title()}</h2>`+(page==='need'?needPage():rankPage(g));return;
+  }
+  if(isMember){app.innerHTML=`<a class="glass back" href="#files">${L('بازگشت','Back')}</a><h2>${L('پرونده عضو','Member file')}</h2>`+memberPage();return}
   if(!pages[page]){
-        app.innerHTML='<nav class="menu">'+Object.entries(pages).map(([k,v])=>{const n=k==='report'?Object.keys(data.reports).length:k==='leave'?monthList().length:ofDay(listOf[k]).length;return `<a class="glass" href="#${k}"><i aria-hidden="true">${svg(k)}</i>${v}<small>${n?n+' '+L('مورد','items'):'—'}</small></a>`}).join('')+'</nav>';
+        app.innerHTML='<nav class="menu">'+Object.entries(pages).map(([k,v])=>{const n=k==='files'?members().length:k==='report'?Object.keys(data.reports).length:k==='leave'?monthList().length:ofDay(listOf[k]).length;return `<a class="glass" href="#${k}"><i aria-hidden="true">${svg(k)}</i>${v}<small>${n?n+' '+L('مورد','items'):'—'}</small></a>`}).join('')+'</nav>';
     return;
   }
   const top=`<a class="glass back" href="#home">${L('بازگشت','Back')}</a><h2>${pages[page]}</h2>`;
+  if(page==='files'){app.innerHTML=top+filesPage();return}
   if(page==='report'){app.innerHTML=top+`<div class="glass backup"><span class="small">${L('از اطلاعات سایت پشتیبان بگیرید تا با پاک شدن مرورگر از بین نرود.','Back up your data so it survives clearing the browser.')}</span><div class="acts"><button type="button" data-backup>${L('دانلود پشتیبان','Download backup')}</button><label><span class="small">${L('بازیابی از فایل','Restore from file')}</span><input type="file" id="restore" accept=".json,application/json"></label></div></div><br>`+reportPage();return}
   if(!listOf[page]){app.innerHTML=top+'<p class="glass box" style="text-align:center">این بخش به‌زودی اضافه می‌شود.</p>';return}
   if(page==='leave'){
@@ -649,26 +991,64 @@ function render(){
   if(page==='truck')app.insertAdjacentHTML('beforeend',names());
   if(page!=='ffa')lists(page);
 }
-function copy(b){
-  const id=b.dataset.copy;
-  const t=id.startsWith('r:')?reportText(id.slice(2))
+function copy(b){put(b,textFor(b.dataset.copy))}
+function textFor(id){
+  return id.startsWith('r:')?reportText(id.slice(2))
+    :id==='files'?filesText()
+    :id==='member'?memberText()
+    :id==='need'?needText()
+    :id==='rankdays'?rankText(location.hash.slice(6))
+    :id==='rankmembers'?groupMembers(location.hash.slice(6)).map(p=>`${p.rank?'R'+p.rank+' | ':''}${p.name} | ${duration(p.total)}`).join('\n')
     :id==='leave'?monthList().map(text.leave).join('\n')
     :id==='balance'?balances().map(balanceText).join('\n')
     :id==='leader'?ofDay('leader').map(leaderText).join('\n\n\n')
     :id==='high'?ofDay('act').filter(e=>e.min>=330).map(text.act).join('\n')
     :id==='low'?ofDay('act').filter(e=>e.min<180).map(text.act).join('\n')
     :ofDay(id).map(text[id]).join('\n');
-  put(b,t);
 }
 function put(b,t){
   const done=()=>toast(L('کپی شد','Copied'));
   const fallback=()=>{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();if(document.execCommand('copy'))done();else toast(L('کپی نشد','Copy failed'));a.remove()};
   navigator.clipboard?navigator.clipboard.writeText(t).then(done,fallback):fallback();
 }
+/* ---------- styled "are you sure?" dialog ---------- */
+function ask({title,note,lines=[],yes,danger}){
+  return new Promise(resolve=>{
+    document.getElementById('ask')?.remove();
+    const back=document.activeElement,el=document.createElement('div');el.id='ask';el.dir=L('rtl','ltr');
+    el.innerHTML=`<div class="askbox ${danger?'danger':''}" role="alertdialog" aria-modal="true" aria-labelledby="askt">
+    <div class="askicon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${danger?'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>':'<path d="M5 12.500l4.500 4.500L19 7.500"/>'}</svg></div>
+    <h3 id="askt">${title}</h3>${note?`<p>${note}</p>`:''}${lines.length?`<ul>${lines.map(l=>`<li dir="auto">${esc(l)}</li>`).join('')}</ul>`:''}
+    <div class="askacts"><button type="button" data-a="1">${yes||L('بله، مطمئنم','Yes, I am sure')}</button><button type="button" data-a="0">${L('نه، برگرد','No, go back')}</button></div></div>`;
+    const done=v=>{removeEventListener('keydown',key,true);removeEventListener('hashchange',no);el.remove();back?.focus?.({preventScroll:true});resolve(v)};
+    const no=()=>done(false);
+    const key=ev=>{
+      if(ev.key==='Escape'){ev.stopPropagation();no()}
+      if(ev.key==='Tab'){ev.preventDefault();const b=[...el.querySelectorAll('button')];b[(b.indexOf(document.activeElement)+1)%b.length].focus()}
+    };
+    el.onclick=ev=>{const b=ev.target.closest('[data-a]');if(b)done(b.dataset.a==='1');else if(ev.target===el)no()};
+    addEventListener('keydown',key,true);addEventListener('hashchange',no);
+    document.body.append(el);el.querySelector(`[data-a="${danger?0:1}"]`).focus({preventScroll:true});
+  });
+}
+function editSummary(f,p,v){
+  const out=[],change=(label,a,b)=>{if(String(a)!==String(b))out.push(`${label}: ${a===''?'—':a} ← ${b===''?'—':b}`.replace('←',L('←','→')))};
+  change(L('اسم','Name'),p.name,v.name.trim());change(L('رفرال','Referral'),p.ref,v.ref.trim());change(L('رنک','Rank'),p.rank,v.rank);
+  f.querySelectorAll('[data-edit]').forEach(i=>{
+    const label={act:L('تایم دیوتی','Duty time'),fw:'FW',leave:L('مرخصی','Leave'),points:L('پوینت','Points')}[i.dataset.edit];
+    change(`${label} ${i.closest('.erow').querySelector('small').textContent}`,i.defaultValue,i.value.trim());
+  });
+  if(v.newMin!=='')out.push(`${L('تایم دیوتی جدید','New duty time')}: ${v.newMin} ${L('دقیقه','min')}`);
+  if(v.newFw.trim())out.push(`${L('FW جدید','New FW')}: ${v.newFw.trim()}`);
+  return out;
+}
 function sure(b){
-  if(b.dataset.sure)return true;
-  const old=b.textContent;b.dataset.sure=1;b.textContent=L('مطمئنی؟','Sure?');
-  setTimeout(()=>{delete b.dataset.sure;b.textContent=old},3000);
+  if(b.dataset.ok)return true;
+  const drop=b.dataset.drop,q=b.dataset.mf==='mdel'?[L('پرونده حذف شود؟','Delete this file?'),memberName()]
+    :drop?[L('این گزارش حذف شود؟','Delete this report?'),fa(drop)]
+    :b.hasAttribute('data-reset')?[L('فرم خالی شود؟','Reset the form?'),L('نوشته‌های فرم پاک می‌شوند.','Everything typed in the form is cleared.')]
+    :[L('لیست پاک شود؟','Clear this list?'),L('موردهای این لیست حذف می‌شوند.','The entries in this list are removed.')];
+  ask({title:q[0],note:`<bdi>${esc(q[1])}</bdi>`,danger:true}).then(y=>{if(y&&b.isConnected){b.dataset.ok=1;b.click();delete b.dataset.ok}});
   return false;
 }
 document.addEventListener('click',ev=>{
@@ -733,8 +1113,8 @@ app.addEventListener('change',ev=>{
     try{
       const d=JSON.parse(r.result);
       if(!d||!['act','fw','kick','points','ffa','truck'].every(k=>Array.isArray(d[k]))||typeof d.reports!=='object')throw 0;
-      if(!confirm(L('اطلاعات فعلی با فایل پشتیبان جایگزین شود؟','Replace current data with the backup?')))return;
-      data=Object.assign({leader:[],leave:[]},d);lead=data.leaderDraft||blankLeader();save();render();toast(L('بازیابی شد','Restored'));
+      ask({title:L('پشتیبان بازیابی شود؟','Restore the backup?'),note:L('اطلاعات فعلی با فایل پشتیبان جایگزین می‌شود.','Current data is replaced with the backup.'),danger:true}).then(y=>{if(!y)return;
+      data=Object.assign({leader:[],leave:[]},d);lead=data.leaderDraft||blankLeader();save();render();toast(L('بازیابی شد','Restored'));});
     }catch(e){toast(L('فایل پشتیبان معتبر نیست','Not a valid backup file'))}
     input.value='';
   };
@@ -814,6 +1194,15 @@ return {
   ok(){if(!live())return;const t=ctx.currentTime+.05;bell(1047,t,.18,.22);bell(1568,t+.09,.35,.22)},
   whoosh(){if(!live())return;noise(ctx.currentTime,.45,.22,300,3200,out,true)},
   toggle(){muted=!muted;try{localStorage.setItem('shadow-mute',muted?'1':'0')}catch(e){}if(muted)this.stop();return muted},
+  /* traditional birthday melody (public domain), music-box bells */
+  birthday(){
+    if(muted||!init())return;ctx.resume();this.stop();bus=ctx.createGain();bus.connect(out);
+    let t=ctx.currentTime+.1;const B=.42;
+    [[392,.75],[392,.25],[440,1],[392,1],[523,1],[494,2],[392,.75],[392,.25],[440,1],[392,1],[587,1],[523,2],[392,.75],[392,.25],[784,1],[659,1],[523,1],[494,1],[440,1],[698,.75],[698,.25],[659,1],[523,1],[587,1],[523,3]].forEach(([f,d])=>{
+      bell(f,t,Math.min(1.4,d*B+.35),.4,bus);tone(f/2,t,d*B,.1,'triangle',bus);t+=d*B;
+    });
+  },
+  cheer(){if(!live())return;const t=ctx.currentTime;noise(t,.35,.3,2500,500);[523,659,784,1047,1319].forEach((f,i)=>bell(f,t+.3+i*.07,.6,.25))},
   _fanfare(c){const keep=[ctx,out];ctx=c;out=c.destination;fanfare(0,out,2);[ctx,out]=keep}
 };
 })();
@@ -909,6 +1298,7 @@ function skip(){if(done||open||t0===undefined)return;sfx.stop();open=true;root.c
 function start(){
   if(done||t0!==undefined)return;
   root.style.animation='none';
+  if(document.documentElement.classList.contains('locked')){addEventListener('shadow-unlock',start,{once:true});return}
   if(sfx.muted||sfx.ready())return run();
   const gate=document.createElement('button');gate.type='button';gate.className='gate';
   gate.innerHTML=`<img src="${img.src}" alt=""><span>${L('ورود','ENTER')}</span>`;
@@ -1066,7 +1456,7 @@ const app=document.getElementById('app');
 addEventListener('hashchange',ev=>{
   const from=ev.oldURL.split('#')[1],to=location.hash.slice(1);
   app.style.removeProperty('--base');
-  if(still||!pages[from]||pages[to])return;
+  if(still||!(pages[from]||subPage(from||''))||pages[to]||subPage(to))return;
   document.querySelector('.splash')?.remove();
   app.style.setProperty('--base','1s');render();
   const el=document.createElement('div');el.className='splash home';el.setAttribute('aria-hidden','true');
@@ -1101,7 +1491,7 @@ function weekTop(){
 }
 const weekText=()=>L('برترین‌های هفته','Top players this week')+'\n'+weekTop().map((p,i)=>`${i+1}. ${p.name} | ${p.min} ${L('دقیقه','min')}`).join('\n');
 function extras(){
-  if(location.hash.slice(1)&&pages[location.hash.slice(1)])return;
+  if(!document.documentElement.classList.contains('home'))return;
   app.querySelectorAll('.dash,.podium').forEach(e=>e.remove());
   const t=today(),acts=data.act.filter(e=>e.date===t),trucks=data.truck.filter(e=>e.date===t);
   const onLeave=new Set(data.leave.filter(v=>{const s=toMs(v.jy,v.jm,v.jd),d=Math.round((msOf(t)-s)/864e5);return v.type==='day'?d>=0&&d<v.amount:d===0}).map(v=>norm(v.name))).size;
@@ -1120,7 +1510,7 @@ function extras(){
 new MutationObserver(()=>{const nav=app.querySelector('nav.menu');if(nav&&!app.querySelector('.dash'))extras()}).observe(app,{childList:true});
 extras();
 /* ---------- member file ---------- */
-const known=()=>[...new Set([...data.act,...data.fw,...data.points,...data.kick,...data.leave].map(e=>e.name))];
+const known=()=>members().map(p=>p.name);
 const lastRank=n=>[...data.act,...data.fw,...data.points,...data.kick].filter(e=>sameName(e.name,n)&&e.rank).sort((a,b)=>b.id-a.id)[0]?.rank;
 function profile(name){
   if(!known().some(n=>sameName(n,name)))return `<p class="empty">${name?L('عضوی با این اسم پیدا نشد.','No member with that name.'):L('اسم عضو را بنویسید.','Type a member name.')}</p>`;
@@ -1154,11 +1544,11 @@ app.addEventListener('input',ev=>{
   if(radio&&!radio.checked){radio.checked=true;radio.dispatchEvent(new Event('change',{bubbles:true}))}
 });
 /* ---------- report as image ---------- */
-function picture(d){
+function picture(heading,body,name){
   const W=1080,P=70,LH=44,font="600 28px 'Chakra Petch',Vazirmatn,Tahoma,sans-serif";
   const cv=document.createElement('canvas'),g=cv.getContext('2d');g.font=font;
   const lines=[];
-  for(const raw of reportText(d).split('\n').slice(1)){
+  for(const raw of body.split('\n')){
     let line='';
     for(const word of raw.split(' ')){
       let w=word;
@@ -1173,33 +1563,46 @@ function picture(d){
   g.fillStyle=bg;g.fillRect(0,0,W,cv.height);g.strokeStyle='#f0364d';g.lineWidth=3;g.strokeRect(20,20,W-40,cv.height-40);
   g.drawImage(document.getElementById('hlogo'),W/2-90,50,180,180);
   g.textAlign='center';g.fillStyle='#f0364d';g.font="800 46px Cinzel,Georgia,serif";g.fillText('SHADOW COMPANY',W/2,290);
-  g.fillStyle='#f6ecee';g.font=font;g.fillText(L('گزارش روزانه ','Daily report ')+fa(d),W/2,340);
+  g.fillStyle='#f6ecee';g.font=font;g.direction=/[\u0600-\u06FF]/.test(heading)?'rtl':'ltr';g.fillText(heading,W/2,340,W-P*2);
   lines.forEach((t,i)=>{
-    const rtl=/[\u0600-\u06FF]/.test(t),head=t.endsWith(':')&&!t.includes(' : ');
-    g.direction=rtl?'rtl':'ltr';g.textAlign=rtl?'right':'left';g.fillStyle=head?'#ff8d9a':'#f6ecee';g.fillText(t,rtl?W-P:P,410+i*LH);
+    /* keep Persian reports right-aligned; the English leader form stays left to right */
+    const rtl=/[\u0600-\u06FF]/.test(t)||(lang==='fa'&&!name.startsWith('leader')),head=t.endsWith(':')&&!t.includes(' : ');
+    g.direction=rtl?'rtl':'ltr';g.textAlign=rtl?'right':'left';g.fillStyle=head?'#ff8d9a':'#f6ecee';g.fillText(rtl?t.split(' | ').map(x=>'\u2068'+x+'\u2069').join(' | '):t,rtl?W-P:P,410+i*LH);
   });
   cv.toBlob(async blob=>{
-    const file=new File([blob],`shadow-report-${d}.png`,{type:'image/png'});
+    const file=new File([blob],`shadow-${name}.png`,{type:'image/png'});
     if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[file]})){
       try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}
     }
-    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast(L('عکس گزارش ساخته شد','Report image saved'));
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast(L('عکس ساخته شد','Image saved'));
   },'image/png');
 }
-const addShots=()=>app.querySelectorAll('[data-drop]').forEach(b=>{
-  if(b.parentElement.querySelector('[data-shot]'))return;
-  b.insertAdjacentHTML('beforebegin',`<button type="button" data-shot="${b.dataset.drop}">${L('ساخت عکس','Make image')}</button>`);
-});
-new MutationObserver(addShots).observe(app,{childList:true});addShots();
+const addShots=()=>{
+  app.querySelectorAll('[data-drop]').forEach(b=>{
+    if(!b.parentElement.querySelector('[data-shot]'))b.insertAdjacentHTML('beforebegin',`<button type="button" data-shot="${b.dataset.drop}">${L('ساخت عکس','Make image')}</button>`);
+  });
+  app.querySelectorAll('[data-copy]:not([data-copy^="r:"])').forEach(b=>{
+    if(b.nextElementSibling?.dataset.img===undefined)b.insertAdjacentHTML('afterend',`<button type="button" data-img="${b.dataset.copy}">${L('ساخت عکس','Make image')}</button>`);
+  });
+};
+new MutationObserver(addShots).observe(app,{childList:true,subtree:true});addShots();
+function shoot(id){
+  const body=textFor(id);
+  if(!body.trim()){toast(L('چیزی برای عکس گرفتن نیست','Nothing to put in the image'));return}
+  const title={act:L('اکتیویتی','Activity'),high:L('اکتیویتی بالا','High activity'),low:L('اکتیویتی پایین','Low activity'),balance:L('مانده مرخصی','Leave balance'),files:titles.files||pages.files,member:memberName(),need:'Need to Member Point',rankmembers:rankGroups[location.hash.slice(6)]?.title()}[id]||titles[id]||pages[id];
+  const when=['files','member','need','rankmembers'].includes(id)?fa(today()):id==='leave'||id==='balance'?months()[jm-1]+' '+jy:fa(day);
+  picture(`${title} - ${when}`,body,`${id}-${day}`);
+}
 document.addEventListener('click',ev=>{
   const b=ev.target.closest('button');if(!b)return;
-  if(b.dataset.shot)picture(b.dataset.shot);
+  if(b.dataset.shot){const d=b.dataset.shot;picture(L('گزارش روزانه ','Daily report ')+fa(d),reportText(d).split('\n').slice(1).join('\n'),'report-'+d)}
+  if(b.dataset.img)shoot(b.dataset.img);
   if(b.hasAttribute('data-week'))put(b,weekText());
 });
 /* ---------- undo after delete ---------- */
 let bar,timer;
 document.addEventListener('click',ev=>{
-  const b=ev.target.closest('[data-del],[data-clear],[data-drop],[data-reset]');if(!b)return;
+  const b=ev.target.closest('[data-del],[data-clear],[data-drop],[data-reset],[data-mf=mdel],[data-mf=rdel],[data-mf=refdel]');if(!b)return;
   if(b.hasAttribute('data-reset'))data.leaderDraft=lead;
   const before=JSON.stringify(data);
   setTimeout(()=>{
@@ -1213,7 +1616,7 @@ document.addEventListener('click',ev=>{
 },true);
 /* ---------- sounds ---------- */
 document.addEventListener('pointerdown',ev=>{if(ev.target.closest('button:not(#mute),a.back,.menu a,a.credit,a.logo,.ranks label,.seg label,summary'))sfx.click()},true);
-document.addEventListener('submit',()=>sfx.ok(),true);
+document.addEventListener('submit',ev=>{if(ev.target.id!=='loginform'&&(ev.target.dataset.mform!=='edit'||ev.target.dataset.ok))sfx.ok()},true);
 addEventListener('hashchange',()=>sfx.whoosh());
 })();
 </script>
@@ -1328,6 +1731,11 @@ function clock(el){
 }
 /* ---------- lists ---------- */
 function list(el){
+  if(el.name==='jd'){
+    pop.panel.innerHTML=`<div class="cal days">${[...el.options].map((o,i)=>`<button type="button" data-i="${i}" class="${i===el.selectedIndex?'sel':''}">${i+1}</button>`).join('')}</div>`;
+    pop.panel.onkeydown=null;pop.panel.onclick=ev=>{const b=ev.target.closest('[data-i]');if(b)commit(el,el.options[+b.dataset.i].value)};
+    position();return;
+  }
   const opts=[...el.options],short=opts.every(o=>o.text.length<=12),cls=opts.length>4&&short?(opts.every(o=>o.text.length<=4)?'grid6':'grid3'):'column';
   pop.panel.innerHTML=`<div class="${cls} scroll">${opts.map((o,i)=>`<button type="button" data-i="${i}" style="--i:${Math.min(i,16)}" class="${i===el.selectedIndex?'sel':''}">${esc(o.text)}</button>`).join('')}</div>`;
   pop.panel.onkeydown=null;
@@ -1404,6 +1812,171 @@ new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});
 document.addEventListener('reset',()=>setTimeout(()=>document.querySelectorAll('[data-ui]').forEach(e=>e._paint?.())));
 addEventListener('hashchange',()=>{close();unsuggest()});addEventListener('resize',()=>{close();unsuggest()});
 scan();
+})();
+</script>
+<script>
+(()=>{
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const isBirthday=iso=>{const [,m,d]=toJ(msOf(iso));return m===2&&d===20};
+const CAKE='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h16v-8H4zM4 16c2.700 2 5.300-2 8 0s5.300-2 8 0M8 13V9M12 13V9M16 13V9M8 6v.100M12 6v.100M16 6v.100"/></svg>';
+const badge=document.createElement('button');badge.type='button';badge.id='bday';badge.hidden=true;badge.dir='ltr';badge.innerHTML=CAKE+'<span>Birthday Pilot</span>';document.body.append(badge);
+/* show the badge when today or the chosen date is 20 Ordibehesht */
+function check(){
+  const leave=location.hash==='#leave'&&jm===2&&document.querySelector('select[name=jd]')?.value==='20';
+  const leader=location.hash==='#leader'&&/\/0?2\/20$/.test(lead.date2);
+  badge.hidden=!(isBirthday(today())||isBirthday(day)||leave||leader);
+}
+const later=()=>setTimeout(check);
+['change','input','click','reset'].forEach(t=>document.addEventListener(t,later));
+addEventListener('hashchange',later);check();
+let party,raf,timers=[];
+function close(){cancelAnimationFrame(raf);timers.forEach(clearTimeout);timers=[];party?.remove();party=null;sfx.stop();document.documentElement.style.overflow=''}
+function confetti(cv){
+  const g=cv.getContext('2d'),W=cv.width=innerWidth,H=cv.height=innerHeight,colors=['#f0364d','#ffd84d','#ffffff','#4dec9a','#ff8d9a','#5ab8ff'];
+  const rnd=(a,b)=>a+Math.random()*(b-a),pick=()=>colors[Math.random()*colors.length|0];
+  const bits=Array.from({length:W<600?80:160},()=>({x:rnd(0,W),y:rnd(-H,0),v:rnd(70,180),w:rnd(6,11),a:rnd(0,6),s:rnd(2,6),c:pick()}));
+  let sparks=[],last=performance.now(),next=0;
+  const step=now=>{
+    if(!party)return;
+    const dt=Math.min(50,now-last)/1000;last=now;g.clearRect(0,0,W,H);
+    if(now>next){next=now+600;const x=rnd(W*.12,W*.88),y=rnd(H*.08,H*.45),c=pick();for(let i=0;i<46;i++){const a=i/46*6.283,v=rnd(80,230);sparks.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c})}}
+    sparks=sparks.filter(p=>(p.l-=dt*.8)>0);
+    for(const p of sparks){p.vy+=90*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.98;g.globalAlpha=p.l;g.fillStyle=p.c;g.fillRect(p.x,p.y,3,3)}
+    g.globalAlpha=1;
+    for(const b of bits){b.y+=b.v*dt;b.a+=b.s*dt;if(b.y>H+12){b.y=-12;b.x=rnd(0,W)}g.save();g.translate(b.x+Math.sin(b.a)*14,b.y);g.rotate(b.a);g.fillStyle=b.c;g.fillRect(-b.w/2,-b.w/4,b.w,b.w/2*Math.abs(Math.cos(b.a*1.7))+1);g.restore()}
+    raf=requestAnimationFrame(step);
+  };
+  raf=requestAnimationFrame(step);
+}
+const cake=`<svg class="cake" viewBox="0 0 220 200" aria-hidden="true">
+<ellipse cx="110" cy="184" rx="104" ry="11" fill="#ffffff22"/>
+<rect x="28" y="128" width="164" height="54" rx="10" fill="#7a0e22"/><rect x="48" y="84" width="124" height="48" rx="10" fill="#a3132c"/>
+<path d="M48 96q0-12 12-12h100q12 0 12 12v6q-10 14-21 0-10 18-21 0-10 12-20 0-10 18-21 0-10 12-20 0-11 14-21 0z" fill="#fff1f3"/>
+<path d="M28 140q0-12 12-12h140q12 0 12 12v5q-12 14-23 0-12 18-24 0-12 12-23 0-12 18-24 0-12 12-23 0-12 18-24 0-12 12-23 0z" fill="#ff8d9a"/>
+${[70,110,150].map((x,i)=>`<rect x="${x-4}" y="52" width="8" height="32" rx="2" fill="#ffd84d"/><g class="flame" style="--i:${i}"><path d="M${x} 24c9 11 9 24 0 26-9-2-9-15 0-26z" fill="#ff9d2e"/><path d="M${x} 36c4 6 4 11 0 12-4-1-4-6 0-12z" fill="#fff3b0"/></g><circle class="smoke" cx="${x}" cy="44" r="5" fill="#ffffff88"/>`).join('')}</svg>`;
+badge.onclick=()=>{
+  close();
+  party=document.createElement('div');party.id='party';party.dir='ltr';party.setAttribute('role','dialog');party.setAttribute('aria-label','Happy birthday Pilot');
+  const balloons=['#f0364d','#ffd84d','#5ab8ff','#4dec9a','#ff8d9a','#c77dff','#f0364d','#ffd84d'].map((c,i)=>`<i class="balloon" style="--c:${c};--i:${i};left:${4+i*12.5}%"></i>`).join('');
+  party.innerHTML=`<canvas></canvas>${balloons}<div class="stage"><button type="button" class="blow" aria-label="Blow out the candles">${cake}</button><h3>${[...'HAPPY BIRTHDAY'].map((c,i)=>`<span style="--i:${i}">${c===' '?'&nbsp;':c}</span>`).join('')}</h3><h4>PILOT</h4><p>${L('روی کیک بزن تا شمع‌ها فوت شوند','Tap the cake to blow out the candles')}</p></div><button type="button" class="shut" aria-label="Close">×</button>`;
+  document.body.append(party);document.documentElement.style.overflow='hidden';
+  if(!still)confetti(party.querySelector('canvas'));
+  sfx.birthday();
+  party.querySelector('.shut').onclick=close;
+  party.querySelector('.shut').focus();
+  party.onclick=ev=>{if(ev.target===party||ev.target.tagName==='CANVAS'||ev.target.classList.contains('stage'))close()};
+  party.querySelector('.blow').onclick=()=>{
+    if(party.classList.contains('out'))return;
+    party.classList.add('out');sfx.cheer();
+    party.querySelector('p').textContent=L('تولدت مبارک Pilot! آرزو کن','Make a wish, Pilot!');
+  };
+};
+addEventListener('keydown',ev=>{if(ev.key==='Escape'&&party)close()});
+addEventListener('hashchange',close);
+})();
+</script>
+<script>
+(()=>{
+const html=document.documentElement;
+/* sign-out button in the header */
+const tools=document.querySelector('.tools');
+if(tools){
+  const out=document.createElement('button');out.type='button';out.id='logout';out.setAttribute('aria-label','Sign out');out.title=L('خروج','Sign out');
+  out.innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></svg>';
+  out.onclick=()=>{try{sessionStorage.removeItem('shadow-auth')}catch(e){}location.reload()};
+  tools.append(out);
+}
+if(!html.classList.contains('locked'))return;
+const SALT='79754fd35b3c3000151688adafebc1f0',HASH='8865b3430f3ee3fa046060b9a4616669148279cb42dc92fabb8d6e72c41fda4b';
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+/* the password itself is not stored here, only a slow one-way hash */
+async function digest(user,pass){
+  const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(user+'\n'+pass),'PBKDF2',false,['deriveBits']);
+  return hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode(SALT),iterations:250000},key,256));
+}
+const ico=p=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const el=document.createElement('div');el.id='login';el.dir=L('rtl','ltr');
+const embers=Array.from({length:18},(_,i)=>`<i style="left:${(i*53)%100}%;--d:${5+(i%5)*1.4}s;--w:${(i*.7)%6}s"></i>`).join('');
+el.innerHTML=`<div class="embers" aria-hidden="true">${embers}</div>
+<form id="loginform" class="lcard" novalidate>
+  <span class="corner a"></span><span class="corner b"></span><span class="scan" aria-hidden="true"></span>
+  <div class="lemblem"><u></u><u></u><img src="${document.getElementById('hlogo').src}" alt=""></div>
+  <h2 dir="ltr">SHADOW COMPANY</h2><p class="lsub" dir="ltr">RESTRICTED ACCESS</p>
+  <label class="lfield">${ico('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>')}<input name="user" dir="ltr" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="${L('نام کاربری','Username')}" aria-label="${L('نام کاربری','Username')}"></label>
+  <label class="lfield">${ico('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>')}<input name="pass" type="password" dir="ltr" autocomplete="current-password" autocapitalize="none" spellcheck="false" placeholder="${L('رمز عبور','Password')}" aria-label="${L('رمز عبور','Password')}"><button type="button" class="eye" aria-label="${L('نمایش رمز','Show password')}">${ico('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>')}</button></label>
+  <p class="lmsg" role="status"></p>
+  <button class="lgo">${L('ورود','SIGN IN')}</button>
+  <div class="llang" dir="ltr"><button type="button" data-l="en">English</button><button type="button" data-l="fa">فارسی</button></div>
+</form>`;
+document.body.append(el);
+const form=el.querySelector('form'),msg=el.querySelector('.lmsg'),go=el.querySelector('.lgo'),{user,pass}=form.elements;
+el.querySelectorAll('[data-l]').forEach(b=>{
+  b.classList.toggle('sel',b.dataset.l===lang);
+  b.onclick=()=>{try{localStorage.setItem('shadow-lang',b.dataset.l)}catch(e){}location.reload()};
+});
+el.querySelector('.eye').onclick=ev=>{const show=pass.type==='password';pass.type=show?'text':'password';ev.currentTarget.classList.toggle('on',show)};
+let fails=0,busy=false,until=0;
+const say=(t,cls)=>{msg.textContent=t;msg.className='lmsg '+cls};
+const shake=()=>{form.classList.remove('bad');void form.offsetWidth;form.classList.add('bad')};
+form.onsubmit=async ev=>{
+  ev.preventDefault();if(busy)return;
+  const wait=Math.ceil((until-Date.now())/1000);
+  if(wait>0){say(L(`چند بار اشتباه شد؛ ${wait} ثانیه صبر کنید.`,`Too many tries, wait ${wait}s.`),'red');shake();return}
+  if(!user.value.trim()||!pass.value){say(L('نام کاربری و رمز را وارد کنید.','Enter username and password.'),'red');shake();return}
+  busy=true;form.classList.add('checking');say(L('در حال بررسی…','Checking…'),'');
+  const audio=sfx.muted?null:sfx.resume();
+  let ok=false;
+  try{ok=await digest(user.value.trim(),pass.value)===HASH}
+  catch(e){say(L('مرورگر اجازه‌ی بررسی نداد؛ سایت را با https باز کنید.','Cannot check here, open the site over https.'),'red');busy=false;form.classList.remove('checking');return}
+  form.classList.remove('checking');
+  if(!ok){
+    busy=false;fails++;if(fails>=5){until=Date.now()+30000;fails=0}
+    say(L('دسترسی رد شد','ACCESS DENIED'),'red');shake();pass.value='';pass.focus();return;
+  }
+  try{sessionStorage.setItem('shadow-auth','1')}catch(e){}
+  say(L('دسترسی تأیید شد','ACCESS GRANTED'),'green');el.classList.add('granted');sfx.ok();
+  await Promise.race([audio,new Promise(r=>setTimeout(r,300))]);
+  setTimeout(()=>{html.classList.remove('locked');dispatchEvent(new Event('shadow-unlock'));setTimeout(()=>el.remove(),500)},750);
+};
+user.focus();
+})();
+</script>
+<script>
+(()=>{
+const ico=p=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const side=document.querySelector('.side'),burger=document.createElement('button');
+burger.type='button';burger.id='burger';burger.setAttribute('aria-label','Menu');burger.setAttribute('aria-expanded','false');burger.innerHTML='<i></i><i></i><i></i>';
+side.append(burger);
+let drawer=null;
+function close(){
+  if(!drawer)return;const d=drawer;drawer=null;burger.classList.remove('open');burger.setAttribute('aria-expanded','false');
+  d.classList.add('out');setTimeout(()=>d.remove(),300);
+}
+function open(){
+  close();
+  const now=location.hash.slice(1);
+  const items=[
+    ['home',L('داشبورد','Dashboard'),'<path d="M3 11 12 3l9 8M5 10v11h5v-6h4v6h5V10"/>'],
+    ['rank/high',L('های رنک','High Rank'),'<path d="m3 7 5 4 4-7 4 7 5-4-2 11H5L3 7ZM5 21h14"/>',groupMembers('high').length],
+    ['rank/all',L('ممبر','Member'),'<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6.500 7-6.500s7 2.500 7 6.500M16 4.500a4 4 0 0 1 0 7.500M18 15c2.500.8 4 3 4 6"/>',groupMembers('all').length],
+    ['rank/new',L('نیو ممبر','New Member'),'<circle cx="10" cy="8" r="4"/><path d="M3 21c0-4 3-6.500 7-6.500 1.500 0 3 .4 4 1M18 12v8M14 16h8"/>',groupMembers('new').length],
+    ['need','Need to Member Point','<path d="m12 3 2.8 5.700 6.200.9-4.500 4.400 1.100 6.200L12 17.300l-5.600 2.900 1.100-6.200L3 9.600l6.200-.9L12 3Z"/>',needCount(),true]
+  ];
+  drawer=document.createElement('div');drawer.id='drawer';
+  drawer.innerHTML=`<aside role="dialog" aria-modal="true" aria-label="Menu" dir="${L('rtl','ltr')}">
+  <button type="button" class="dclose" aria-label="Close">×</button>
+  <div class="dhead"><img src="${document.getElementById('hlogo').src}" alt=""><strong dir="ltr">Shadow Company</strong><small>${L('داشبورد','Dashboard')}</small></div>
+  <nav>${items.map(([h,t,p,n,hot],i)=>`<a href="#${h}" style="--i:${i}" class="${(h==='home'?!now||now==='home':now===h)?'on':''}">${ico(p)}<span>${t}</span>${n!==undefined?`<b class="${hot&&n?'hot':''}">${n}</b>`:''}</a>`).join('')}</nav></aside>`;
+  document.body.append(drawer);burger.classList.add('open');burger.setAttribute('aria-expanded','true');
+  drawer.onclick=ev=>{if(ev.target===drawer||ev.target.closest('.dclose,a'))close()};
+  drawer.querySelector('.dclose').focus({preventScroll:true});
+}
+burger.onclick=()=>drawer?close():open();
+addEventListener('keydown',ev=>{if(ev.key==='Escape')close()});
+addEventListener('hashchange',close);
+document.addEventListener('pointerdown',ev=>{if(ev.target.closest('#drawer a'))sfx.click()},true);
+/* keep the menu button reachable while scrolled down */
+addEventListener('scroll',()=>burger.classList.toggle('float',scrollY>110),{passive:true});
 })();
 </script>
 </body>
