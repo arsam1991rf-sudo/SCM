@@ -388,9 +388,62 @@ html::-webkit-scrollbar{width:12px}html::-webkit-scrollbar-track{background:#090
 .eleave{display:flex;gap:8px;align-items:center}
 .medit .acts{justify-content:flex-start;flex-wrap:wrap}
 form.medit{display:block;padding:0}.erow input{width:100%;min-width:0}.eleave input{flex:1}.mform{display:flex}
+#ask{position:fixed;inset:0;z-index:46;display:grid;place-items:center;padding:16px;background:#050102cc;animation:fade .2s}
+.askbox{width:min(400px,100%);max-height:calc(100vh - 32px);overflow:auto;text-align:center;padding:24px 20px 18px;border-radius:22px;border:1px solid #ff647866;background:linear-gradient(165deg,#2b0a13,#0b0305);box-shadow:0 24px 70px #000d,0 0 34px #f0364d55;animation:popin .35s cubic-bezier(.2,1.4,.4,1)}
+.askicon{width:74px;height:74px;margin:0 auto 12px;display:grid;place-items:center;border-radius:50%;font-size:2.3rem;color:#4dec9a;border:2px solid currentColor;box-shadow:0 0 24px #4dec9a55,inset 0 0 18px #4dec9a33;animation:askpulse 1.6s ease-in-out infinite}
+.danger .askicon{color:#ff4d63;box-shadow:0 0 24px #f0364d77,inset 0 0 18px #f0364d44}
+@keyframes askpulse{50%{transform:scale(1.08)}}
+.askbox h3{margin:0 0 6px;font-size:1.3rem}.askbox p{margin:0;opacity:.8;overflow-wrap:anywhere}
+.askbox ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px;text-align:start;font-size:.9rem}
+.askbox li{padding:8px 12px;border-radius:10px;background:#ffffff0d;border:1px solid #ffffff1c;overflow-wrap:anywhere}
+.askacts{display:flex;gap:10px;margin-top:18px}.askacts button{flex:1;padding:11px 8px;animation:none!important}
+.askacts [data-a="1"]{background:linear-gradient(160deg,#d91e36,#7a0e22);border-color:#ff8d9a;font-weight:700}
+@media(prefers-reduced-motion:reduce){#ask,.askbox,.askicon{animation:none}}
+html.locked,html.locked body{overflow:hidden}
+html.locked body>*:not(#login):not(.bg){visibility:hidden!important}
+#login{position:fixed;inset:0;z-index:55;overflow:auto;display:grid;padding:16px;background:radial-gradient(circle at 50% 30%,#4a0d1c99,#050102ee 70%);transition:opacity .45s,transform .45s}
+html:not(.locked) #login{opacity:0;transform:scale(1.15);pointer-events:none}
+.embers{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.embers i{position:absolute;bottom:-10px;width:3px;height:3px;border-radius:50%;background:#ff5a6e;box-shadow:0 0 8px 2px #f0364d;animation:ember var(--d) var(--w) linear infinite;opacity:0}
+@keyframes ember{10%{opacity:.9}100%{transform:translate(30px,-105vh);opacity:0}}
+form.lcard{display:block;position:relative;overflow:hidden;margin:auto;width:min(390px,100%);padding:30px 26px 22px;text-align:center;border-radius:24px;border:1px solid #ff647855;background:linear-gradient(165deg,#22080fee,#090203f2);box-shadow:0 30px 90px #000d,0 0 50px #f0364d33;animation:lin .8s cubic-bezier(.2,1.3,.4,1) backwards}
+@keyframes lin{from{opacity:0;transform:translateY(40px) scale(.9)}}
+.corner{position:absolute;width:26px;height:26px;border:2px solid #f0364d;pointer-events:none}
+.corner.a{top:10px;left:10px;border-width:2px 0 0 2px;border-radius:10px 0 0 0}.corner.b{bottom:10px;right:10px;border-width:0 2px 2px 0;border-radius:0 0 10px 0}
+.scan{position:absolute;left:0;right:0;top:-4px;height:2px;background:linear-gradient(90deg,transparent,#ff6478,transparent);animation:scan 3.6s linear infinite;pointer-events:none}
+@keyframes scan{to{transform:translateY(640px)}}
+.lemblem{position:relative;width:112px;height:112px;margin:4px auto 18px}
+.lemblem img{width:100%;height:100%;border-radius:50%;animation:beat 1.8s ease-in-out infinite}
+.lemblem u{position:absolute;inset:-9px;border-radius:50%;border:2px solid transparent;border-top-color:#f0364d;border-bottom-color:#f0364d55;animation:spin 2.6s linear infinite}
+.lemblem u+u{inset:-17px;border-width:1px;border-style:dashed;border-color:#ff647855;animation:spin 11s linear infinite reverse}
+.lcard h2{margin:0;font-family:Cinzel,Georgia,serif;font-size:1.45rem;letter-spacing:.12em;text-shadow:0 0 18px #f0364d99}
+.lsub{margin:4px 0 20px;font-size:.7rem;letter-spacing:.5em;color:#ff8d9a}
+.lfield{position:relative;display:flex;align-items:center;gap:10px;margin-bottom:12px;padding:0 14px;border-radius:14px;border:1px solid #ffffff26;background:#0007;transition:border-color .25s,box-shadow .25s}
+.lfield:focus-within{border-color:#ff6478;box-shadow:0 0 0 3px #f0364d33,0 0 20px #f0364d44}
+.lfield>.i{color:#ff6478;font-size:1.3rem}
+.lcard .lfield input{flex:1;min-width:0;width:100%;border:0;background:none;outline:0;box-shadow:none;padding:14px 0;color:#fff;font:inherit;font-size:16px}
+#login button{animation:none}
+#login .eye{background:none;border:0;box-shadow:none;padding:4px;font-size:1.2rem;opacity:.6}
+#login .eye.on{opacity:1;color:#ff6478}
+.lmsg{min-height:1.5em;margin:0 0 8px;font-weight:700;letter-spacing:.06em;font-size:.9rem}
+#login .lgo{position:relative;overflow:hidden;width:100%;padding:14px;border-radius:14px;font-weight:700;font-size:1.05rem;letter-spacing:.2em;background:linear-gradient(160deg,#d91e36,#7a0e22);border-color:#ff8d9a}
+.lgo::after{content:"";position:absolute;top:0;bottom:0;width:35%;left:-50%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,#ffffff55,transparent);animation:shine 2.8s ease-in-out infinite}
+@keyframes shine{55%,100%{left:130%}}
+.checking .lgo{opacity:.75;pointer-events:none}.checking .lgo::after{animation-duration:.7s}
+.checking .lemblem u{animation-duration:.6s}
+.llang{display:flex;gap:6px;justify-content:center;margin-top:14px}
+#login .llang button{padding:5px 12px;font-size:.8rem;background:none}#login .llang button.sel{border-color:#ff6478;background:#f0364d33}
+form.lcard.bad{animation:deny .5s;border-color:#ff2d45;box-shadow:0 0 60px #f0364daa}
+@keyframes deny{15%,55%{transform:translateX(-14px)}35%,75%{transform:translateX(14px)}}
+#login.granted .lcard{border-color:#4dec9a;box-shadow:0 0 70px #4dec9a88}
+#login.granted .lemblem u{border-top-color:#4dec9a;border-bottom-color:#4dec9a88}
+#login.granted .lsub,#login.granted .corner{color:#4dec9a;border-color:#4dec9a}
+@media(max-height:620px){.lemblem{width:78px;height:78px;margin-bottom:14px}.lsub{margin-bottom:12px}}
+@media(prefers-reduced-motion:reduce){#login *,#login .lgo::after,form.lcard{animation:none!important}.embers,.scan{display:none}}
 </style>
 </head>
 <body>
+<script>try{if(sessionStorage.getItem('shadow-auth')!=='1')document.documentElement.classList.add('locked')}catch(e){document.documentElement.classList.add('locked')}</script>
 <div id="intro" aria-hidden="true"><i></i><i></i><canvas></canvas><div class="name"><b><span style="--i:0">S</span><span style="--i:1">H</span><span style="--i:2">A</span><span style="--i:3">D</span><span style="--i:4">O</span><span style="--i:5">W</span><span style="--i:6"> </span><span style="--i:7">C</span><span style="--i:8">O</span><span style="--i:9">M</span><span style="--i:10">P</span><span style="--i:11">A</span><span style="--i:12">N</span><span style="--i:13">Y</span></b><small>MANAGEMENT</small></div><em>Click to skip</em></div>
 <noscript><style>#intro{display:none}</style></noscript>
 <div class="bg" aria-hidden="true"></div>
@@ -734,7 +787,12 @@ document.addEventListener('submit',ev=>{
   const name=v.name.trim();if(!name)return;
   if(v.newMin!==''&&!v.rank){toast(L('برای ثبت دیوتی، رنک را انتخاب کنید','Choose a rank to add duty time'));return}
   const renamed=norm(name)!==norm(p.name);
-  if(renamed&&members().some(x=>norm(x.name)===norm(name))&&!confirm(L('عضوی با این اسم هست. دو پرونده یکی شوند؟','A member with that name exists. Merge the two files?')))return;
+  if(!f.dataset.ok){
+    const lines=editSummary(f,p,v),merge=renamed&&members().some(x=>norm(x.name)===norm(name));
+    if(!lines.length){toast(L('چیزی تغییر نکرده','Nothing changed'));return}
+    ask({title:L('مطمئنی ویرایش ثبت شود؟','Save these changes?'),note:merge?L('عضوی با این اسم هست؛ دو پرونده یکی می‌شوند.','A member with that name exists; the two files will be merged.'):`<bdi>${esc(p.name)}</bdi>`,lines,yes:L('بله، ثبت کن','Yes, save')}).then(y=>{if(y&&f.isConnected){f.dataset.ok=1;f.requestSubmit()}});
+    return;
+  }
   f.querySelectorAll('[data-edit]').forEach(i=>{
     const key=i.dataset.key,value=key==='reason'?i.value.trim():Number(i.value);
     eachList(i.dataset.edit,l=>l.map(e=>e.id==i.dataset.id?{...e,[key]:value}:e));
@@ -864,10 +922,44 @@ function put(b,t){
   const fallback=()=>{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();if(document.execCommand('copy'))done();else toast(L('کپی نشد','Copy failed'));a.remove()};
   navigator.clipboard?navigator.clipboard.writeText(t).then(done,fallback):fallback();
 }
+/* ---------- styled "are you sure?" dialog ---------- */
+function ask({title,note,lines=[],yes,danger}){
+  return new Promise(resolve=>{
+    document.getElementById('ask')?.remove();
+    const back=document.activeElement,el=document.createElement('div');el.id='ask';el.dir=L('rtl','ltr');
+    el.innerHTML=`<div class="askbox ${danger?'danger':''}" role="alertdialog" aria-modal="true" aria-labelledby="askt">
+    <div class="askicon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${danger?'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>':'<path d="M5 12.500l4.500 4.500L19 7.500"/>'}</svg></div>
+    <h3 id="askt">${title}</h3>${note?`<p>${note}</p>`:''}${lines.length?`<ul>${lines.map(l=>`<li dir="auto">${esc(l)}</li>`).join('')}</ul>`:''}
+    <div class="askacts"><button type="button" data-a="1">${yes||L('بله، مطمئنم','Yes, I am sure')}</button><button type="button" data-a="0">${L('نه، برگرد','No, go back')}</button></div></div>`;
+    const done=v=>{removeEventListener('keydown',key,true);removeEventListener('hashchange',no);el.remove();back?.focus?.({preventScroll:true});resolve(v)};
+    const no=()=>done(false);
+    const key=ev=>{
+      if(ev.key==='Escape'){ev.stopPropagation();no()}
+      if(ev.key==='Tab'){ev.preventDefault();const b=[...el.querySelectorAll('button')];b[(b.indexOf(document.activeElement)+1)%b.length].focus()}
+    };
+    el.onclick=ev=>{const b=ev.target.closest('[data-a]');if(b)done(b.dataset.a==='1');else if(ev.target===el)no()};
+    addEventListener('keydown',key,true);addEventListener('hashchange',no);
+    document.body.append(el);el.querySelector(`[data-a="${danger?0:1}"]`).focus({preventScroll:true});
+  });
+}
+function editSummary(f,p,v){
+  const out=[],change=(label,a,b)=>{if(String(a)!==String(b))out.push(`${label}: ${a===''?'—':a} ← ${b===''?'—':b}`.replace('←',L('←','→')))};
+  change(L('اسم','Name'),p.name,v.name.trim());change(L('رفرال','Referral'),p.ref,v.ref.trim());change(L('رنک','Rank'),p.rank,v.rank);
+  f.querySelectorAll('[data-edit]').forEach(i=>{
+    const label={act:L('تایم دیوتی','Duty time'),fw:'FW',leave:L('مرخصی','Leave'),points:L('پوینت','Points')}[i.dataset.edit];
+    change(`${label} ${i.closest('.erow').querySelector('small').textContent}`,i.defaultValue,i.value.trim());
+  });
+  if(v.newMin!=='')out.push(`${L('تایم دیوتی جدید','New duty time')}: ${v.newMin} ${L('دقیقه','min')}`);
+  if(v.newFw.trim())out.push(`${L('FW جدید','New FW')}: ${v.newFw.trim()}`);
+  return out;
+}
 function sure(b){
-  if(b.dataset.sure)return true;
-  const old=b.textContent;b.dataset.sure=1;b.textContent=L('مطمئنی؟','Sure?');
-  setTimeout(()=>{delete b.dataset.sure;b.textContent=old},3000);
+  if(b.dataset.ok)return true;
+  const drop=b.dataset.drop,q=b.dataset.mf==='mdel'?[L('پرونده حذف شود؟','Delete this file?'),memberName()]
+    :drop?[L('این گزارش حذف شود؟','Delete this report?'),fa(drop)]
+    :b.hasAttribute('data-reset')?[L('فرم خالی شود؟','Reset the form?'),L('نوشته‌های فرم پاک می‌شوند.','Everything typed in the form is cleared.')]
+    :[L('لیست پاک شود؟','Clear this list?'),L('موردهای این لیست حذف می‌شوند.','The entries in this list are removed.')];
+  ask({title:q[0],note:`<bdi>${esc(q[1])}</bdi>`,danger:true}).then(y=>{if(y&&b.isConnected){b.dataset.ok=1;b.click();delete b.dataset.ok}});
   return false;
 }
 document.addEventListener('click',ev=>{
@@ -932,8 +1024,8 @@ app.addEventListener('change',ev=>{
     try{
       const d=JSON.parse(r.result);
       if(!d||!['act','fw','kick','points','ffa','truck'].every(k=>Array.isArray(d[k]))||typeof d.reports!=='object')throw 0;
-      if(!confirm(L('اطلاعات فعلی با فایل پشتیبان جایگزین شود؟','Replace current data with the backup?')))return;
-      data=Object.assign({leader:[],leave:[]},d);lead=data.leaderDraft||blankLeader();save();render();toast(L('بازیابی شد','Restored'));
+      ask({title:L('پشتیبان بازیابی شود؟','Restore the backup?'),note:L('اطلاعات فعلی با فایل پشتیبان جایگزین می‌شود.','Current data is replaced with the backup.'),danger:true}).then(y=>{if(!y)return;
+      data=Object.assign({leader:[],leave:[]},d);lead=data.leaderDraft||blankLeader();save();render();toast(L('بازیابی شد','Restored'));});
     }catch(e){toast(L('فایل پشتیبان معتبر نیست','Not a valid backup file'))}
     input.value='';
   };
@@ -1117,6 +1209,7 @@ function skip(){if(done||open||t0===undefined)return;sfx.stop();open=true;root.c
 function start(){
   if(done||t0!==undefined)return;
   root.style.animation='none';
+  if(document.documentElement.classList.contains('locked')){addEventListener('shadow-unlock',start,{once:true});return}
   if(sfx.muted||sfx.ready())return run();
   const gate=document.createElement('button');gate.type='button';gate.className='gate';
   gate.innerHTML=`<img src="${img.src}" alt=""><span>${L('ورود','ENTER')}</span>`;
@@ -1434,7 +1527,7 @@ document.addEventListener('click',ev=>{
 },true);
 /* ---------- sounds ---------- */
 document.addEventListener('pointerdown',ev=>{if(ev.target.closest('button:not(#mute),a.back,.menu a,a.credit,a.logo,.ranks label,.seg label,summary'))sfx.click()},true);
-document.addEventListener('submit',()=>sfx.ok(),true);
+document.addEventListener('submit',ev=>{if(ev.target.id!=='loginform'&&(ev.target.dataset.mform!=='edit'||ev.target.dataset.ok))sfx.ok()},true);
 addEventListener('hashchange',()=>sfx.whoosh());
 })();
 </script>
@@ -1691,6 +1784,72 @@ badge.onclick=()=>{
 };
 addEventListener('keydown',ev=>{if(ev.key==='Escape'&&party)close()});
 addEventListener('hashchange',close);
+})();
+</script>
+<script>
+(()=>{
+const html=document.documentElement;
+/* sign-out button in the header */
+const tools=document.querySelector('.tools');
+if(tools){
+  const out=document.createElement('button');out.type='button';out.id='logout';out.setAttribute('aria-label','Sign out');out.title=L('خروج','Sign out');
+  out.innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></svg>';
+  out.onclick=()=>{try{sessionStorage.removeItem('shadow-auth')}catch(e){}location.reload()};
+  tools.append(out);
+}
+if(!html.classList.contains('locked'))return;
+const SALT='79754fd35b3c3000151688adafebc1f0',HASH='8865b3430f3ee3fa046060b9a4616669148279cb42dc92fabb8d6e72c41fda4b';
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+/* the password itself is not stored here, only a slow one-way hash */
+async function digest(user,pass){
+  const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(user+'\n'+pass),'PBKDF2',false,['deriveBits']);
+  return hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode(SALT),iterations:250000},key,256));
+}
+const ico=p=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const el=document.createElement('div');el.id='login';el.dir=L('rtl','ltr');
+const embers=Array.from({length:18},(_,i)=>`<i style="left:${(i*53)%100}%;--d:${5+(i%5)*1.4}s;--w:${(i*.7)%6}s"></i>`).join('');
+el.innerHTML=`<div class="embers" aria-hidden="true">${embers}</div>
+<form id="loginform" class="lcard" novalidate>
+  <span class="corner a"></span><span class="corner b"></span><span class="scan" aria-hidden="true"></span>
+  <div class="lemblem"><u></u><u></u><img src="${document.getElementById('hlogo').src}" alt=""></div>
+  <h2 dir="ltr">SHADOW COMPANY</h2><p class="lsub" dir="ltr">RESTRICTED ACCESS</p>
+  <label class="lfield">${ico('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>')}<input name="user" dir="ltr" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="${L('نام کاربری','Username')}" aria-label="${L('نام کاربری','Username')}"></label>
+  <label class="lfield">${ico('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>')}<input name="pass" type="password" dir="ltr" autocomplete="current-password" autocapitalize="none" spellcheck="false" placeholder="${L('رمز عبور','Password')}" aria-label="${L('رمز عبور','Password')}"><button type="button" class="eye" aria-label="${L('نمایش رمز','Show password')}">${ico('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>')}</button></label>
+  <p class="lmsg" role="status"></p>
+  <button class="lgo">${L('ورود','SIGN IN')}</button>
+  <div class="llang" dir="ltr"><button type="button" data-l="en">English</button><button type="button" data-l="fa">فارسی</button></div>
+</form>`;
+document.body.append(el);
+const form=el.querySelector('form'),msg=el.querySelector('.lmsg'),go=el.querySelector('.lgo'),{user,pass}=form.elements;
+el.querySelectorAll('[data-l]').forEach(b=>{
+  b.classList.toggle('sel',b.dataset.l===lang);
+  b.onclick=()=>{try{localStorage.setItem('shadow-lang',b.dataset.l)}catch(e){}location.reload()};
+});
+el.querySelector('.eye').onclick=ev=>{const show=pass.type==='password';pass.type=show?'text':'password';ev.currentTarget.classList.toggle('on',show)};
+let fails=0,busy=false,until=0;
+const say=(t,cls)=>{msg.textContent=t;msg.className='lmsg '+cls};
+const shake=()=>{form.classList.remove('bad');void form.offsetWidth;form.classList.add('bad')};
+form.onsubmit=async ev=>{
+  ev.preventDefault();if(busy)return;
+  const wait=Math.ceil((until-Date.now())/1000);
+  if(wait>0){say(L(`چند بار اشتباه شد؛ ${wait} ثانیه صبر کنید.`,`Too many tries, wait ${wait}s.`),'red');shake();return}
+  if(!user.value.trim()||!pass.value){say(L('نام کاربری و رمز را وارد کنید.','Enter username and password.'),'red');shake();return}
+  busy=true;form.classList.add('checking');say(L('در حال بررسی…','Checking…'),'');
+  const audio=sfx.muted?null:sfx.resume();
+  let ok=false;
+  try{ok=await digest(user.value.trim(),pass.value)===HASH}
+  catch(e){say(L('مرورگر اجازه‌ی بررسی نداد؛ سایت را با https باز کنید.','Cannot check here, open the site over https.'),'red');busy=false;form.classList.remove('checking');return}
+  form.classList.remove('checking');
+  if(!ok){
+    busy=false;fails++;if(fails>=5){until=Date.now()+30000;fails=0}
+    say(L('دسترسی رد شد','ACCESS DENIED'),'red');shake();pass.value='';pass.focus();return;
+  }
+  try{sessionStorage.setItem('shadow-auth','1')}catch(e){}
+  say(L('دسترسی تأیید شد','ACCESS GRANTED'),'green');el.classList.add('granted');sfx.ok();
+  await Promise.race([audio,new Promise(r=>setTimeout(r,300))]);
+  setTimeout(()=>{html.classList.remove('locked');dispatchEvent(new Event('shadow-unlock'));setTimeout(()=>el.remove(),500)},750);
+};
+user.focus();
 })();
 </script>
 </body>
